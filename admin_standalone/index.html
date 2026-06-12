@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | CNL Global Soft Tech</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-cyan: #009ca6;
+            --primary-blue: #003d82;
+            --primary-teal: #06b6d4;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            background: #020617;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2.8rem 2.5rem;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            box-shadow: 0 25px 55px rgba(0,0,0,0.5), 0 0 35px rgba(6, 182, 212, 0.15);
+            text-align: center;
+            color: #ffffff;
+            position: relative;
+            z-index: 5;
+            transition: all 0.4s ease;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-cyan), var(--primary-blue));
+            border-radius: 24px 24px 0 0;
+        }
+
+        .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .logo img {
+            height: 65px;
+            filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.3));
+        }
+
+        h2 {
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff, var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.8rem;
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--primary-teal);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            transition: color 0.3s ease;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input::placeholder {
+            color: #475569;
+        }
+
+        input:focus {
+            border-color: var(--primary-teal);
+            background: rgba(3, 7, 18, 0.8);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+
+        input:focus + i {
+            color: var(--primary-teal);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-teal), var(--primary-blue));
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.35);
+            border-color: var(--primary-teal);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .error-msg {
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-top: 1.2rem;
+            display: none;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .footer-text {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #475569;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Glowing Mesh Background -->
+    <div class="ambient-glow-wrapper">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <div class="auth-container">
+        <div class="logo">
+            <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="CNL Logo">
+        </div>
+        <h2>Admin Portal</h2>
+        <p class="subtitle">Secure access for CNL Soft Tech Management</p>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="far fa-envelope"></i>
+                    <input type="email" id="email" placeholder="admin@cnlsoft.tech" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">
+                SIGN IN <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+            <div id="errorMsg" class="error-msg">Invalid credentials. Please try again.</div>
+        </form>
+
+        <div class="footer-text">
+            &copy; 2026 CNL Global Soft Tech (PVT) LTD
+        </div>
+    </div>
+
+    <script type="module">
+        const supabaseUrl = 'https://caiambiptiuuxtdyacmx.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhaWFtYmlwdGl1dXh0ZHlhY214Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU2NjAwMzYsImV4cCI6MjA5MTIzNjAzNn0.V60E1xXqvICAFS8RKP_2DFLWm2SVcZ9WcxmdE1QTDS4';
+        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        // Check URL parameters for unauthorized redirect errors
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('error') === 'unauthorized') {
+            errorMsg.innerText = 'Access denied. You do not have administrator permissions.';
+            errorMsg.style.display = 'block';
+        }
+
+        async function verifyIsAdmin(userEmail) {
+            if (!userEmail) return false;
+            
+            // 1. Primary check: Authorized domain or specific default admin email
+            const isMatch = userEmail.toLowerCase() === 'admin@cnlsoft.tech' || 
+                            userEmail.toLowerCase().endsWith('@cnlsoft.tech');
+            if (isMatch) return true;
+
+            // 2. Secondary check: Query 'admin_users' table if it exists in Supabase
+            try {
+                const { data, error } = await _supabase
+                    .from('admin_users')
+                    .select('email')
+                    .eq('email', userEmail)
+                    .maybeSingle();
+                
+                if (!error && data) {
+                    return true;
+                }
+            } catch (e) {
+                // Table doesn't exist or query failed, fallback to false
+            }
+            return false;
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> AUTHENTICATING...';
+            errorMsg.style.display = 'none';
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const { data, error } = await _supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) throw error;
+
+                if (data.user) {
+                    const isAdmin = await verifyIsAdmin(data.user.email);
+                    if (!isAdmin) {
+                        await _supabase.auth.signOut();
+                        throw new Error('Access denied. Only administrators can access this portal.');
+                    }
+                    window.location.href = 'dashboard.html';
+                }
+            } catch (error) {
+                console.error('Login error:', error.message);
+                errorMsg.innerText = error.message;
+                errorMsg.style.display = 'block';
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = 'SIGN IN <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>';
+            }
+        });
+
+        // Check if already logged in
+        async function checkSession() {
+            const { data: { session } } = await _supabase.auth.getSession();
+            if (session) {
+                const isAdmin = await verifyIsAdmin(session.user.email);
+                if (isAdmin) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    await _supabase.auth.signOut();
+                }
+            }
+        }
+        checkSession();
+    </script>
+</body>
+</html>

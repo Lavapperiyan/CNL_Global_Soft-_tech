@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CNL Global Soft Tech Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link Main premium CSS -->
+    <link rel="stylesheet" href="../style.css?v=2.5">
+    <script src="../assets/theme.js" defer></script>
+    <style>
+        :root {
+            --primary-cyan: #009ca6;
+            --primary-blue: #003d82;
+            --primary-teal: #06b6d4;
+            --accent-red: #ef4444;
+            --text-main: #f8f9fa;
+            --text-dim: #94a3b8;
+            --glass-bg: rgba(15, 23, 42, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.06);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            background: #020617;
+            color: var(--text-main);
+        }
+
+        /* Sidebar Styles (Premium Dark Glass Design) */
+        .sidebar {
+            width: 260px;
+            background: rgba(8, 17, 32, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            padding: 2.2rem 1.8rem;
+            position: fixed;
+            height: 100vh;
+            box-sizing: border-box;
+            z-index: 10;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-logo {
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo img {
+            height: 38px;
+            filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.25));
+        }
+
+        .sidebar-logo span {
+            background: linear-gradient(135deg, #ffffff, var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800 !important;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .nav-item {
+            margin-bottom: 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.9rem 1.2rem;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+        }
+
+        .nav-link i {
+            font-size: 1.05rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255,255,255,0.05);
+        }
+
+        .nav-link:hover i {
+            transform: translateX(2px);
+        }
+
+        .nav-link.active {
+            background: rgba(6, 182, 212, 0.08);
+            border-color: rgba(6, 182, 212, 0.15);
+            color: var(--primary-teal);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.05);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            color: #f87171;
+            padding: 0.9rem;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            background: rgba(239, 68, 68, 0.03);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            margin-left: 260px;
+            flex-grow: 1;
+            padding: 3rem 4rem;
+            position: relative;
+            z-index: 5;
+            box-sizing: border-box;
+            max-width: calc(100% - 260px);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin: 0;
+            background: linear-gradient(135deg, #ffffff, var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 3rem;
+        }
+
+        /* Stat Cards (Premium Glass design) */
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 1.8rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-teal), var(--primary-blue));
+            opacity: 0.7;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(6, 182, 212, 0.25);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.4), 0 0 20px rgba(6, 182, 212, 0.08);
+        }
+
+        .stat-card h3 {
+            font-size: 0.78rem;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 0 12px 0;
+        }
+
+        .stat-card .value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--primary-teal);
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+        }
+
+        /* Content Card & Tables */
+        .content-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+            color: #ffffff;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            padding: 1.8rem 2.2rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, var(--primary-teal), var(--primary-blue));
+            color: #ffffff;
+            padding: 0.85rem 1.8rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-add:hover {
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+            border-color: var(--primary-teal);
+            transform: translateY(-2px);
+        }
+
+        .btn-add:active {
+            transform: translateY(0);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1.3rem 2.2rem;
+            font-size: 0.78rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            background: rgba(3, 7, 18, 0.4);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        td {
+            padding: 1.4rem 2.2rem;
+            border-top: 1px solid var(--glass-border);
+            color: #e2e8f0;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .service-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-teal);
+            font-size: 1.15rem;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .badge-success { 
+            background: rgba(16, 185, 129, 0.08); 
+            color: #34d399; 
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+        .badge-success::before {
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .badge-warn { 
+            background: rgba(245, 158, 11, 0.08); 
+            color: #fbbf24; 
+            border: 1px solid rgba(245, 158, 11, 0.15);
+        }
+        .badge-warn::before {
+            background: #f59e0b;
+            box-shadow: 0 0 8px #f59e0b;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: #94a3b8;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .btn-icon:hover {
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .btn-delete:hover {
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.08);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--glass-border);
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            border-radius: 28px;
+            padding: 2.8rem;
+            overflow-y: auto;
+            color: #ffffff;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 45px rgba(6, 182, 212, 0.05);
+        }
+
+        .modal-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1.2rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            font-size: 1.6rem;
+        }
+
+        .modal-body form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width { grid-column: 1 / -1; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary-teal);
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: #ffffff;
+            outline: none;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary-teal);
+            background: rgba(3, 7, 18, 0.85);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+        }
+
+        .form-group textarea { height: 110px; resize: vertical; line-height: 1.5; }
+
+        .form-actions {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1.5rem;
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            color: #94a3b8;
+            padding: 0.85rem 1.8rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Glowing Mesh Background -->
+    <div class="ambient-glow-wrapper">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <i class="fas fa-circle-notch fa-spin fa-3x" style="color: var(--primary-cyan)"></i>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/CNL_Global_Soft_Tech_logo.png" alt="Logo">
+            <span style="font-weight: 700; font-size: 1.1rem; letter-spacing: -0.5px;">CNL ADMIN</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link active" id="navServices">
+                    <i class="fas fa-th-large"></i> Services
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="navPortfolio">
+                    <i class="fas fa-briefcase"></i> Portfolio
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="navOffers">
+                    <i class="fas fa-tags"></i> Offers
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="navHome">
+                    <i class="fas fa-home"></i> Home Page
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="navAbout">
+                    <i class="fas fa-building"></i> About Us
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="navCustomers">
+                    <i class="fas fa-users"></i> Customers
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="navContact">
+                    <i class="fas fa-address-book"></i> Contact Info
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> View Website
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="navAnalytics">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a>
+            </li>
+        </ul>
+        <div class="logout-btn" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout Session
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <div>
+                <h1>Services Management</h1>
+                <p style="color: var(--text-dim); margin-top: 5px;">Control your dynamic service catalog real-time.</p>
+            </div>
+            <button class="btn-add" id="openModalBtn">
+                <i class="fas fa-plus"></i> New Service
+            </button>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-grid" id="servicesStats">
+            <div class="stat-card">
+                <h3>Total Services</h3>
+                <div class="value" id="countTotal">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Featured</h3>
+                <div class="value" id="countFeatured">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Updates Today</h3>
+                <div class="value">2</div>
+            </div>
+        </div>
+
+        <div class="stats-grid" id="portfolioStats" style="display: none;">
+            <div class="stat-card">
+                <h3>Total Projects</h3>
+                <div class="value" id="countTotalProjects">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Featured Projects</h3>
+                <div class="value" id="countFeaturedProjects">0</div>
+            </div>
+        </div>
+
+        <div class="stats-grid" id="offersStats" style="display: none;">
+            <div class="stat-card">
+                <h3>Total Offers</h3>
+                <div class="value" id="countTotalOffers">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Active Offers</h3>
+                <div class="value" id="countActiveOffers">0</div>
+            </div>
+        </div>
+
+        <div class="stats-grid" id="analyticsStats" style="display: none;">
+            <div class="stat-card" style="border-left: 4px solid var(--primary-cyan);">
+                <h3>Total Page Views</h3>
+                <div class="value" id="totalPageViews">0</div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #8b5cf6;">
+                <h3>Real-time Traffic</h3>
+                <div class="value">Live</div>
+            </div>
+            <div class="stat-card">
+                <h3>Last Visit</h3>
+                <div class="value" id="lastVisitTime" style="font-size: 1rem; color: var(--text-dim);">Never</div>
+            </div>
+        </div>
+
+        <div class="stats-grid" id="customersStats" style="display: none;">
+            <div class="stat-card" style="border-left: 4px solid var(--primary-cyan);">
+                <h3>Total Customers</h3>
+                <div class="value" id="totalCustomers">0</div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #10b981;">
+                <h3>Active Today</h3>
+                <div class="value" id="activeCustomers">0</div>
+            </div>
+        </div>
+
+        <!-- Table Card for Services -->
+        <div class="content-card" id="servicesTableCard">
+            <div class="card-header">
+                <div style="font-weight: 600; font-size: 1.1rem;">Active Services</div>
+                <div class="search-box" style="position: relative;">
+                    <i class="fas fa-search" style="position: absolute; left: 12px; top: 12px; color: var(--text-dim); font-size: 0.9rem;"></i>
+                    <input type="text" placeholder="Search services..." id="searchInput" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; padding: 10px 15px 10px 35px; min-width: 250px; outline: none;">
+                </div>
+            </div>
+            <table id="servicesTable">
+                <thead>
+                    <tr>
+                        <th>Service Name</th>
+                        <th>Icon Class</th>
+                        <th>Price Range</th>
+                        <th>Featured</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="servicesBody">
+                    <!-- Rows injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Table Card for Offers -->
+        <div class="content-card" id="offersTableCard" style="display: none;">
+            <div class="card-header">
+                <div style="font-weight: 600; font-size: 1.1rem;">Active Offers</div>
+                <div class="search-box" style="position: relative;">
+                    <i class="fas fa-search" style="position: absolute; left: 12px; top: 12px; color: var(--text-dim); font-size: 0.9rem;"></i>
+                    <input type="text" placeholder="Search offers..." id="searchOfferInput" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; padding: 10px 15px 10px 35px; min-width: 250px; outline: none;">
+                </div>
+            </div>
+            <table id="offersTable">
+                <thead>
+                    <tr>
+                        <th>Offer Title</th>
+                        <th>Icon</th>
+                        <th>Tag</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="offersBody">
+                    <!-- Rows injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Table Card for Portfolio -->
+        <div class="content-card" id="portfolioTableCard" style="display: none;">
+            <div class="card-header">
+                <div style="font-weight: 600; font-size: 1.1rem;">Company Portfolio Projects</div>
+                <div class="search-box" style="position: relative;">
+                    <i class="fas fa-search" style="position: absolute; left: 12px; top: 12px; color: var(--text-dim); font-size: 0.9rem;"></i>
+                    <input type="text" placeholder="Search portfolio..." id="searchPortfolioInput" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; padding: 10px 15px 10px 35px; min-width: 250px; outline: none;">
+                </div>
+            </div>
+            <table id="portfolioTable">
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Category</th>
+                        <th>Technologies</th>
+                        <th>Featured</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="portfolioBody">
+                    <!-- Rows injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Card for Home Page -->
+        <div class="content-card" id="homeCard" style="display: none; padding: 2rem;">
+            <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 2rem;">Edit Home Page Content</div>
+            <form id="homeForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="form-group full-width">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">HERO BADGE</label>
+                        <input type="text" id="home_hero_badge" placeholder="e.g., Welcome to Innovation" required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                    </div>
+                    <div class="form-group full-width">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">HERO TITLE (H1)</label>
+                        <input type="text" id="home_hero_title" placeholder="e.g., CNL Global Soft Tech" required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                    </div>
+                </div>
+                
+                <div class="form-group full-width" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">HERO DESCRIPTION</label>
+                    <textarea id="home_hero_desc" placeholder="Main description text..." required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit; min-height: 100px; resize: vertical;"></textarea>
+                </div>
+
+                <div class="form-group full-width" style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">HERO SUBTEXT (ICON TEXT)</label>
+                    <input type="text" id="home_hero_subtext" placeholder="e.g., Endless Service" required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary-cyan); font-size: 1rem;">STATISTICS (3 COLUMNS)</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="padding: 1rem; background: rgba(0,0,0,0.1); border-radius: 12px; border: 1px solid var(--glass-border);">
+                        <label style="font-size: 0.7rem; color: var(--text-dim);">STAT 1</label>
+                        <input type="text" id="home_stat1_num" placeholder="Num (e.g. 13+)" required style="width: 100%; padding: 8px; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); color: white; margin-bottom: 5px;">
+                        <input type="text" id="home_stat1_label" placeholder="Label" required style="width: 100%; padding: 8px; background: transparent; border: none; color: var(--text-dim);">
+                    </div>
+                    <div style="padding: 1rem; background: rgba(0,0,0,0.1); border-radius: 12px; border: 1px solid var(--glass-border);">
+                        <label style="font-size: 0.7rem; color: var(--text-dim);">STAT 2</label>
+                        <input type="text" id="home_stat2_num" placeholder="Num (e.g. 100%)" required style="width: 100%; padding: 8px; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); color: white; margin-bottom: 5px;">
+                        <input type="text" id="home_stat2_label" placeholder="Label" required style="width: 100%; padding: 8px; background: transparent; border: none; color: var(--text-dim);">
+                    </div>
+                    <div style="padding: 1rem; background: rgba(0,0,0,0.1); border-radius: 12px; border: 1px solid var(--glass-border);">
+                        <label style="font-size: 0.7rem; color: var(--text-dim);">STAT 3</label>
+                        <input type="text" id="home_stat3_num" placeholder="Num (e.g. 24/7)" required style="width: 100%; padding: 8px; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); color: white; margin-bottom: 5px;">
+                        <input type="text" id="home_stat3_label" placeholder="Label" required style="width: 100%; padding: 8px; background: transparent; border: none; color: var(--text-dim);">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-add" id="saveHomeBtn" style="padding: 12px 24px;">SAVE HOME CONTENT</button>
+            </form>
+        </div>
+
+        <!-- Customers & Promotions Section -->
+        <div class="content-card" id="customersCard" style="display: none; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <div>
+                    <div style="font-weight: 600; font-size: 1.2rem;">Customer Database</div>
+                    <p style="color: var(--text-dim); font-size: 0.9rem; margin-top: 5px;">View and manage users who signed up on your website.</p>
+                </div>
+                <button class="btn-add" id="sendPromotionBtn" style="padding: 10px 20px; background: #8b5cf6;">
+                    <i class="fas fa-paper-plane"></i> Send Promotion
+                </button>
+            </div>
+
+            <div style="margin-bottom: 2rem; display: flex; gap: 1rem;">
+                <input type="text" id="customerSearch" placeholder="Search by email or name..." style="flex: 1; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white;">
+                <button class="btn-add" id="copyEmailsBtn" style="padding: 10px 20px; background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border);">
+                    <i class="fas fa-copy"></i> Copy All Emails
+                </button>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">
+                        <th style="padding: 12px; color: var(--text-dim);">NAME</th>
+                        <th style="padding: 12px; color: var(--text-dim);">EMAIL</th>
+                        <th style="padding: 12px; color: var(--text-dim);">LAST LOGIN</th>
+                        <th style="padding: 12px; color: var(--text-dim);">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="customersBody">
+                    <!-- Dynamic rows -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Card for Contact Info -->
+        <div class="content-card" id="contactInfoCard" style="display: none; padding: 2rem;">
+            <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 2rem;">Edit Contact Information</div>
+            <form id="contactInfoForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="form-group full-width">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">PRIMARY PHONE</label>
+                        <input type="text" id="contact_phone_primary" placeholder="e.g., 0701 505427" required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                    </div>
+                    <div class="form-group full-width">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">SECONDARY PHONE</label>
+                        <input type="text" id="contact_phone_secondary" placeholder="e.g., 0701 505427" required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="form-group full-width">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">EMAIL ADDRESS</label>
+                        <input type="email" id="contact_email" placeholder="e.g., cnlglobalsofttech@gmail.com" required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                    </div>
+                    <div class="form-group full-width">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">LOCATION</label>
+                        <input type="text" id="contact_location" placeholder="e.g., Sri Lanka" required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem; color: var(--primary-cyan); font-size: 1rem;">SOCIAL MEDIA LINKS</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div class="form-group full-width">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">FACEBOOK URL</label>
+                        <input type="text" id="contact_facebook" placeholder="https://facebook.com/..." style="width: 100%; padding: 10px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                    </div>
+                    <div class="form-group full-width">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">INSTAGRAM URL</label>
+                        <input type="text" id="contact_instagram" placeholder="https://instagram.com/..." style="width: 100%; padding: 10px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                    </div>
+                    <div class="form-group full-width">
+                        <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">WHATSAPP URL</label>
+                        <input type="text" id="contact_whatsapp" placeholder="https://wa.me/..." style="width: 100%; padding: 10px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-add" id="saveContactBtn" style="padding: 12px 24px;">SAVE CONTACT INFO</button>
+            </form>
+
+            <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--glass-border);">
+
+            <!-- Manage Social Links -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="margin: 0; color: var(--primary-cyan); font-size: 1.1rem;">Manage Social Links</h3>
+                <button class="btn-add" onclick="openSocialModal()" style="padding: 8px 16px; font-size: 0.8rem;">
+                    <i class="fas fa-plus"></i> Add New Link
+                </button>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; background: rgba(0,0,0,0.2); border-radius: 12px; overflow: hidden;">
+                <thead>
+                    <tr style="text-align: left; background: rgba(255,255,255,0.05);">
+                        <th style="padding: 12px;">Platform</th>
+                        <th style="padding: 12px;">Icon</th>
+                        <th style="padding: 12px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="socialLinksBody">
+                    <!-- Dynamic rows -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Analytics Visualization Placeholder -->
+        <div class="content-card" id="analyticsCard" style="display: none; padding: 2rem;">
+            <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 2rem;">Website Traffic Overview</div>
+            <div style="height: 300px; display: flex; align-items: flex-end; gap: 20px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 15px; border: 1px solid var(--glass-border);">
+                <!-- Fake Chart Bars for Aesthetic -->
+                <div style="flex: 1; background: var(--primary-cyan); height: 40%; border-radius: 5px 5px 0 0; opacity: 0.5;"></div>
+                <div style="flex: 1; background: var(--primary-cyan); height: 60%; border-radius: 5px 5px 0 0; opacity: 0.6;"></div>
+                <div style="flex: 1; background: var(--primary-cyan); height: 30%; border-radius: 5px 5px 0 0; opacity: 0.4;"></div>
+                <div style="flex: 1; background: var(--primary-cyan); height: 85%; border-radius: 5px 5px 0 0; opacity: 0.8;"></div>
+                <div style="flex: 1; background: var(--primary-cyan); height: 55%; border-radius: 5px 5px 0 0; opacity: 0.5;"></div>
+                <div style="flex: 1; background: var(--primary-cyan); height: 70%; border-radius: 5px 5px 0 0; opacity: 0.7;"></div>
+                <div style="flex: 1; background: var(--primary-cyan); height: 90%; border-radius: 5px 5px 0 0; opacity: 0.9;"></div>
+            </div>
+            <p style="margin-top: 1.5rem; color: var(--text-dim); text-align: center; font-size: 0.9rem;">
+                <i class="fas fa-info-circle"></i> Data is updated every time a user visits the homepage.
+            </p>
+        </div>
+
+        <!-- Card for About Us -->
+        <div class="content-card" id="aboutCard" style="display: none; padding: 2rem;">
+            <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 2rem;">Edit Company Information</div>
+            <form id="aboutForm">
+                <div class="form-group full-width" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">COMPANY NAME / TITLE</label>
+                    <input type="text" id="about_title" placeholder="e.g., CNL Global Soft Tech (PVT) LTD" required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit;">
+                </div>
+                
+                <div class="form-group full-width" style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.85rem; font-weight: 600;">COMPANY DESCRIPTION</label>
+                    <textarea id="about_description" placeholder="Write about your company here (Unlimited text)..." required style="width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; font-family: inherit; min-height: 400px; resize: vertical; line-height: 1.6;"></textarea>
+                </div>
+
+                <button type="submit" class="btn-add" id="saveAboutBtn" style="padding: 12px 24px;">SAVE CHANGES</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- New/Edit Modal -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create New Service</h2>
+                <button class="btn-icon" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="serviceForm">
+                    <input type="hidden" id="serviceId">
+                    
+                    <div class="form-group">
+                        <label>SERVICE TITLE</label>
+                        <input type="text" id="title" placeholder="e.g., Web Development" required>
+                    </div>
+                    <div class="form-group">
+                        <label>HEADING</label>
+                        <input type="text" id="heading" placeholder="Marketing Heading">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>SHORT DESCRIPTION (2-3 lines)</label>
+                        <textarea id="short_desc" required></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>DETAILED DESCRIPTION (Professional overview)</label>
+                        <textarea id="detailed_desc" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>FONTAWESOME ICON CLASS</label>
+                        <input type="text" id="icon" placeholder="fa-code" required>
+                    </div>
+                    <div class="form-group">
+                        <label>FEATURED SERVICE?</label>
+                        <select id="is_featured">
+                            <option value="false">No</option>
+                            <option value="true">Yes (Show on Home)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>INCLUSIONS (Comma separated list)</label>
+                        <input type="text" id="inclusions" placeholder="Item 1, Item 2, Item 3">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>PRICING JSON (Advanced: [{"label": "Plan Name", "value": "Price"}])</label>
+                        <textarea id="pricing" placeholder='[{"label": "Standard", "value": "Rs. 10,000"}]'></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>SPECIAL OFFER TEXT (Optional)</label>
+                        <input type="text" id="special_offer" placeholder="🔥 20% OFF this month">
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="button" class="btn-cancel" onclick="closeModal()">CANCEL</button>
+                        <button type="submit" class="btn-add" id="saveBtn">SAVE SERVICE</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offer Modal -->
+    <div class="modal" id="offerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="offerModalTitle">Create New Offer</h2>
+                <button class="btn-icon" onclick="closeOfferModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="offerForm">
+                    <input type="hidden" id="offerId">
+                    
+                    <div class="form-group full-width">
+                        <label>OFFER TITLE</label>
+                        <input type="text" id="offer_title" placeholder="e.g., Startup Bundle" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>DESCRIPTION</label>
+                        <textarea id="offer_description" placeholder="Perfect for new businesses looking to establish a strong digital presence instantly." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>FONTAWESOME ICON CLASS</label>
+                        <input type="text" id="offer_icon" placeholder="fa-rocket" required>
+                    </div>
+                    <div class="form-group">
+                        <label>TAG (Optional)</label>
+                        <input type="text" id="offer_tag" placeholder="POPULAR">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>FEATURES (Comma separated list)</label>
+                        <input type="text" id="offer_features" placeholder="20% Off Web Dev, Free 1-Year Domain">
+                    </div>
+
+                    <div class="form-group">
+                        <label>IS ACTIVE?</label>
+                        <select id="offer_is_active">
+                            <option value="true">Yes</option>
+                            <option value="false">No (Hidden)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="button" class="btn-cancel" onclick="closeOfferModal()">CANCEL</button>
+                        <button type="submit" class="btn-add" id="saveOfferBtn">SAVE OFFER</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Link Modal -->
+    <div class="modal" id="socialModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2 id="socialModalTitle">Add Social Media</h2>
+                <button class="btn-icon" onclick="closeSocialModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="socialForm">
+                    <input type="hidden" id="social_id">
+                    <div class="form-group full-width">
+                        <label>PLATFORM NAME</label>
+                        <input type="text" id="social_platform" placeholder="e.g., LinkedIn" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>FONTAWESOME ICON CLASS</label>
+                        <input type="text" id="social_icon" placeholder="fab fa-linkedin" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>PROFILE URL</label>
+                        <input type="url" id="social_url" placeholder="https://..." required>
+                    </div>
+                    <div class="form-actions full-width">
+                        <button type="button" class="btn-cancel" onclick="closeSocialModal()">CANCEL</button>
+                        <button type="submit" class="btn-add" id="saveSocialBtn">SAVE LINK</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promotion Modal -->
+    <div class="modal" id="promotionModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Send Promotion / Offer</h2>
+                <button class="btn-icon" onclick="closePromotionModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-dim); margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    This will open your default email app with all customer emails BCC'd so you can send them a promotion privately.
+                </p>
+                <div class="form-group full-width">
+                    <label>PROMOTION SUBJECT</label>
+                    <input type="text" id="promo_subject" placeholder="e.g. 🔥 Special 20% Discount for You!" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>MESSAGE BODY</label>
+                    <textarea id="promo_body" placeholder="Write your offer details here..." style="min-height: 200px;"></textarea>
+                </div>
+                <div class="form-actions full-width">
+                    <button type="button" class="btn-cancel" onclick="closePromotionModal()">CANCEL</button>
+                    <button type="button" class="btn-add" id="launchPromoBtn" style="background: #8b5cf6;">LAUNCH GMAIL / EMAIL APP</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Modal -->
+    <div class="modal" id="portfolioModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="portfolioModalTitle">Create New Project</h2>
+                <button class="btn-icon" onclick="closePortfolioModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="portfolioForm">
+                    <input type="hidden" id="portfolioId">
+                    
+                    <div class="form-group">
+                        <label>PROJECT TITLE</label>
+                        <input type="text" id="portfolio_title" placeholder="e.g., LankaCare ERP System" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CATEGORY</label>
+                        <select id="portfolio_category" required>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Mobile App Development">Mobile App Development</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="POS Systems">POS Systems</option>
+                            <option value="Cloud Solutions">Cloud Solutions</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                            <option value="Branding">Branding</option>
+                            <option value="Software Solutions">Software Solutions</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>SHORT DESCRIPTION (2-3 lines)</label>
+                        <textarea id="portfolio_short_desc" required style="height: 60px;"></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>DETAILED DESCRIPTION (Comprehensive review)</label>
+                        <textarea id="portfolio_detailed_desc" required style="height: 120px;"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>IMAGE URL</label>
+                        <input type="url" id="portfolio_image_url" placeholder="https://images.unsplash.com/..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>FEATURED PROJECT?</label>
+                        <select id="portfolio_is_featured">
+                            <option value="false">No</option>
+                            <option value="true">Yes (Show on Home Slider)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>TECHNOLOGIES IMPLEMENTED (Comma separated)</label>
+                        <input type="text" id="portfolio_technologies" placeholder="React, Node.js, Express, PostgreSQL" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>LIVE DEMO LINK (Optional)</label>
+                        <input type="url" id="portfolio_demo_url" placeholder="https://demo.example.com">
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="button" class="btn-cancel" onclick="closePortfolioModal()">CANCEL</button>
+                        <button type="submit" class="btn-add" id="savePortfolioBtn">SAVE PROJECT</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Logic Container -->
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
