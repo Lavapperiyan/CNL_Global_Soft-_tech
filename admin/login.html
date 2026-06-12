@@ -7,58 +7,82 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2.5">
+    <link rel="stylesheet" href="../assets/background.css">
+    <script src="../assets/theme.js" defer></script>
     <style>
         :root {
-            --bg-dark: #0a1929;
             --primary-cyan: #009ca6;
             --primary-blue: #003d82;
-            --text-light: #f8f9fa;
-            --glass: rgba(255, 255, 255, 0.05);
+            --primary-teal: #06b6d4;
         }
 
         body {
             margin: 0;
             padding: 0;
             font-family: 'Outfit', sans-serif;
-            background: radial-gradient(circle at top right, #001e3c, #0a1929);
             height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-light);
             overflow: hidden;
+            position: relative;
+            background: #020617;
         }
 
         .auth-container {
             width: 100%;
             max-width: 400px;
-            padding: 2.5rem;
-            background: var(--glass);
+            padding: 2.8rem 2.5rem;
+            background: rgba(15, 23, 42, 0.45);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            box-shadow: 0 25px 55px rgba(0,0,0,0.5), 0 0 35px rgba(6, 182, 212, 0.15);
             text-align: center;
+            color: #ffffff;
+            position: relative;
+            z-index: 5;
+            transition: all 0.4s ease;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-cyan), var(--primary-blue));
+            border-radius: 24px 24px 0 0;
         }
 
         .logo {
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .logo img {
-            height: 60px;
+            height: 65px;
+            filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.3));
         }
 
         h2 {
-            font-weight: 700;
+            font-weight: 900;
             margin-bottom: 0.5rem;
-            letter-spacing: -0.5px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff, var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.8rem;
         }
 
         p.subtitle {
             font-size: 0.9rem;
-            color: #a0aec0;
+            color: #94a3b8;
             margin-bottom: 2rem;
+            font-weight: 400;
         }
 
         .form-group {
@@ -68,12 +92,12 @@
 
         label {
             display: block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--primary-cyan);
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--primary-teal);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
         }
 
         .input-wrapper {
@@ -82,66 +106,120 @@
 
         .input-wrapper i {
             position: absolute;
-            left: 1rem;
+            left: 1.1rem;
             top: 50%;
             transform: translateY(-50%);
-            color: #4a5568;
+            color: #64748b;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1.1rem;
+            left: auto !important;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #64748b;
+            transition: color 0.3s ease;
+            z-index: 10;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary-teal);
         }
 
         input {
             width: 100%;
-            padding: 0.8rem 1rem 0.8rem 2.8rem;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            color: white;
-            font-size: 1rem;
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 0.95rem;
             outline: none;
             transition: all 0.3s ease;
             box-sizing: border-box;
         }
 
+        input[type="password"], input[type="text"]#password {
+            padding-right: 2.8rem;
+        }
+
+        input::placeholder {
+            color: #475569;
+        }
+
         input:focus {
-            border-color: var(--primary-cyan);
-            background: rgba(0, 0, 0, 0.3);
-            box-shadow: 0 0 0 4px rgba(0, 156, 166, 0.1);
+            border-color: var(--primary-teal);
+            background: rgba(3, 7, 18, 0.8);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+
+        input:focus + i {
+            color: var(--primary-teal);
         }
 
         .btn-login {
             width: 100%;
             padding: 1rem;
-            background: var(--primary-cyan);
-            border: none;
-            border-radius: 10px;
-            color: white;
-            font-size: 1rem;
+            background: linear-gradient(135deg, var(--primary-teal), var(--primary-blue));
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 0.95rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
             margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .btn-login:hover {
-            background: #00b8c4;
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 156, 166, 0.3);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.35);
+            border-color: var(--primary-teal);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
         }
 
         .error-msg {
-            color: #fc8181;
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 0.8rem;
+            border-radius: 10px;
             font-size: 0.85rem;
-            margin-top: 1rem;
+            margin-top: 1.2rem;
             display: none;
+            font-weight: 600;
+            line-height: 1.4;
         }
 
         .footer-text {
             margin-top: 2rem;
             font-size: 0.8rem;
-            color: #4a5568;
+            color: #475569;
+            font-weight: 500;
+            letter-spacing: 0.5px;
         }
     </style>
 </head>
 <body>
+    <!-- Ambient Glowing Mesh Background -->
+    <div class="ambient-glow-wrapper">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
     <div class="auth-container">
         <div class="logo">
             <img src="../assets/CNL_Global_Soft_Tech_logo.png" alt="CNL Logo">
@@ -162,6 +240,7 @@
                 <div class="input-wrapper">
                     <i class="fas fa-lock"></i>
                     <input type="password" id="password" placeholder="••••••••" required>
+                    <i class="far fa-eye toggle-password" id="togglePasswordBtn"></i>
                 </div>
             </div>
             <button type="submit" class="btn-login" id="loginBtn">
@@ -184,6 +263,59 @@
         const loginBtn = document.getElementById('loginBtn');
         const errorMsg = document.getElementById('errorMsg');
 
+        // Toggle Show/Hide Password
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+        const passwordInput = document.getElementById('password');
+
+        if (togglePasswordBtn && passwordInput) {
+            togglePasswordBtn.addEventListener('click', () => {
+                const isPassword = passwordInput.getAttribute('type') === 'password';
+                passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+                
+                // Toggle eye / eye-slash classes
+                if (isPassword) {
+                    togglePasswordBtn.classList.remove('fa-eye');
+                    togglePasswordBtn.classList.add('fa-eye-slash');
+                } else {
+                    togglePasswordBtn.classList.remove('fa-eye-slash');
+                    togglePasswordBtn.classList.add('fa-eye');
+                }
+            });
+        }
+
+        // Check URL parameters for unauthorized redirect errors
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('error') === 'unauthorized') {
+            errorMsg.innerText = 'Access denied. You do not have administrator permissions.';
+            errorMsg.style.display = 'block';
+        }
+
+        async function verifyIsAdmin(userEmail) {
+            if (!userEmail) return false;
+            
+            // 1. Primary check: Authorized domain or specific default admin email
+            const isMatch = userEmail.toLowerCase() === 'admin@cnlsoft.tech' || 
+                            userEmail.toLowerCase() === 'cnlglobalsofttech@gmail.com' || 
+                            userEmail.toLowerCase().endsWith('@cnlsoft.tech');
+            if (isMatch) return true;
+
+            // 2. Secondary check: Query 'admin_users' table if it exists in Supabase
+            try {
+                const { data, error } = await _supabase
+                    .from('admin_users')
+                    .select('email')
+                    .eq('email', userEmail)
+                    .maybeSingle();
+                
+                if (!error && data) {
+                    return true;
+                }
+            } catch (e) {
+                // Table doesn't exist or query failed, fallback to false
+            }
+            return false;
+        }
+
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             loginBtn.disabled = true;
@@ -202,6 +334,11 @@
                 if (error) throw error;
 
                 if (data.user) {
+                    const isAdmin = await verifyIsAdmin(data.user.email);
+                    if (!isAdmin) {
+                        await _supabase.auth.signOut();
+                        throw new Error('Access denied. Only administrators can access this portal.');
+                    }
                     window.location.href = 'dashboard.html';
                 }
             } catch (error) {
@@ -217,7 +354,12 @@
         async function checkSession() {
             const { data: { session } } = await _supabase.auth.getSession();
             if (session) {
-                window.location.href = 'dashboard.html';
+                const isAdmin = await verifyIsAdmin(session.user.email);
+                if (isAdmin) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    await _supabase.auth.signOut();
+                }
             }
         }
         checkSession();

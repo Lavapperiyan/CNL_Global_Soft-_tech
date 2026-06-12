@@ -39,6 +39,23 @@
                 el.textContent = data.location;
             });
 
+            // Helper to auto-resolve icons
+            function getSocialIconClass(platformName, iconClass) {
+                if (iconClass && iconClass.trim().startsWith('fa')) {
+                    return iconClass.trim();
+                }
+                const lowerPlatform = (platformName || '').toLowerCase();
+                if (lowerPlatform.includes('linkedin')) return 'fab fa-linkedin';
+                if (lowerPlatform.includes('facebook') || lowerPlatform === 'fb') return 'fab fa-facebook-f';
+                if (lowerPlatform.includes('instagram') || lowerPlatform === 'ig') return 'fab fa-instagram';
+                if (lowerPlatform.includes('whatsapp') || lowerPlatform === 'wa') return 'fab fa-whatsapp';
+                if (lowerPlatform.includes('twitter') || lowerPlatform.includes('x.com')) return 'fab fa-x-twitter';
+                if (lowerPlatform.includes('youtube')) return 'fab fa-youtube';
+                if (lowerPlatform.includes('github')) return 'fab fa-github';
+                if (lowerPlatform.includes('pinterest')) return 'fab fa-pinterest';
+                return 'fas fa-link';
+            }
+
             // 5. Update Social Links Dynamically
             const { data: socialData, error: socialError } = await _supabase
                 .from('social_links')
@@ -51,10 +68,11 @@
                 containers.forEach(container => {
                     container.innerHTML = ''; // Clear existing
                     socialData.forEach(link => {
+                        const resolvedIcon = getSocialIconClass(link.platform_name, link.icon_class);
                         const a = document.createElement('a');
                         a.href = link.url;
                         a.target = '_blank';
-                        a.innerHTML = `<i class="${link.icon_class}"></i>`;
+                        a.innerHTML = `<i class="${resolvedIcon}"></i>`;
                         container.appendChild(a);
                     });
                 });

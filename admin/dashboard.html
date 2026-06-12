@@ -7,39 +7,49 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link Main premium CSS -->
+    <link rel="stylesheet" href="../style.css?v=2.5">
+    <link rel="stylesheet" href="../assets/background.css">
+    <script src="../assets/theme.js" defer></script>
     <style>
         :root {
-            --bg-dark: #0a1929;
-            --sidebar-bg: rgba(255, 255, 255, 0.03);
             --primary-cyan: #009ca6;
-            --accent-red: #fc8181;
+            --primary-blue: #003d82;
+            --primary-teal: #06b6d4;
+            --accent-red: #ef4444;
             --text-main: #f8f9fa;
-            --text-dim: #a0aec0;
-            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-dim: #94a3b8;
+            --glass-bg: rgba(15, 23, 42, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.06);
         }
 
         body {
             margin: 0;
             padding: 0;
             font-family: 'Outfit', sans-serif;
-            background: #060e17;
-            color: var(--text-main);
             display: flex;
             min-height: 100vh;
+            position: relative;
+            background: #020617;
+            color: var(--text-main);
         }
 
-        /* Sidebar Styles */
+        /* Sidebar Styles (Premium Dark Glass Design) */
         .sidebar {
             width: 260px;
-            background: var(--sidebar-bg);
-            backdrop-filter: blur(15px);
+            background: rgba(8, 17, 32, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
             border-right: 1px solid var(--glass-border);
             display: flex;
             flex-direction: column;
-            padding: 2rem;
+            padding: 2.2rem 1.8rem;
             position: fixed;
             height: 100vh;
             box-sizing: border-box;
+            z-index: 10;
+            color: #ffffff;
+            transition: all 0.3s ease;
         }
 
         .sidebar-logo {
@@ -50,7 +60,17 @@
         }
 
         .sidebar-logo img {
-            height: 35px;
+            height: 38px;
+            filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.25));
+        }
+
+        .sidebar-logo span {
+            background: linear-gradient(135deg, #ffffff, var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800 !important;
         }
 
         .nav-menu {
@@ -58,48 +78,87 @@
             padding: 0;
             margin: 0;
             flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
         }
 
         .nav-item {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0;
         }
 
         .nav-link {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 0.8rem 1.2rem;
-            color: var(--text-dim);
+            padding: 0.9rem 1.2rem;
+            color: #94a3b8;
             text-decoration: none;
             border-radius: 12px;
+            font-weight: 600;
             transition: all 0.3s ease;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
         }
 
-        .nav-link:hover, .nav-link.active {
-            background: rgba(0, 156, 166, 0.1);
-            color: var(--primary-cyan);
+        .nav-link i {
+            font-size: 1.05rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255,255,255,0.05);
+        }
+
+        .nav-link:hover i {
+            transform: translateX(2px);
+        }
+
+        .nav-link.active {
+            background: rgba(6, 182, 212, 0.08);
+            border-color: rgba(6, 182, 212, 0.15);
+            color: var(--primary-teal);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.05);
         }
 
         .logout-btn {
             margin-top: auto;
-            color: var(--accent-red);
-            padding: 1rem;
-            border: 1px solid rgba(252, 129, 129, 0.2);
+            color: #f87171;
+            padding: 0.9rem;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            background: rgba(239, 68, 68, 0.03);
             border-radius: 12px;
             text-align: center;
             cursor: pointer;
+            font-weight: 700;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
         .logout-btn:hover {
-            background: rgba(252, 129, 129, 0.1);
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+            transform: translateY(-1px);
         }
 
         /* Main Content Styles */
         .main-content {
             margin-left: 260px;
             flex-grow: 1;
-            padding: 3rem;
+            padding: 3rem 4rem;
+            position: relative;
+            z-index: 5;
+            box-sizing: border-box;
+            max-width: calc(100% - 260px);
         }
 
         .header {
@@ -110,47 +169,87 @@
         }
 
         .header h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
+            font-size: 2.2rem;
+            font-weight: 900;
             margin: 0;
+            background: linear-gradient(135deg, #ffffff, var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
         }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
             margin-bottom: 3rem;
         }
 
+        /* Stat Cards (Premium Glass design) */
         .stat-card {
-            background: var(--sidebar-bg);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
-            padding: 1.5rem;
+            padding: 1.8rem;
             border-radius: 20px;
-        }
-
-        .stat-card h3 {
-            font-size: 0.9rem;
-            color: var(--text-dim);
-            margin: 0 0 10px 0;
-        }
-
-        .stat-card .value {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-cyan);
-        }
-
-        /* Services Table/Grid */
-        .content-card {
-            background: var(--sidebar-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
             overflow: hidden;
         }
 
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-teal), var(--primary-blue));
+            opacity: 0.7;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(6, 182, 212, 0.25);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.4), 0 0 20px rgba(6, 182, 212, 0.08);
+        }
+
+        .stat-card h3 {
+            font-size: 0.78rem;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 0 12px 0;
+        }
+
+        .stat-card .value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--primary-teal);
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+        }
+
+        /* Content Card & Tables */
+        .content-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+            color: #ffffff;
+            margin-bottom: 2rem;
+        }
+
         .card-header {
-            padding: 1.5rem 2rem;
+            padding: 1.8rem 2.2rem;
             border-bottom: 1px solid var(--glass-border);
             display: flex;
             justify-content: space-between;
@@ -158,22 +257,30 @@
         }
 
         .btn-add {
-            background: var(--primary-cyan);
-            color: white;
-            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-teal), var(--primary-blue));
+            color: #ffffff;
+            padding: 0.85rem 1.8rem;
             border-radius: 12px;
-            border: none;
-            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.05);
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 8px;
-            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .btn-add:hover {
-            box-shadow: 0 10px 20px rgba(0, 156, 166, 0.2);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+            border-color: var(--primary-teal);
             transform: translateY(-2px);
+        }
+
+        .btn-add:active {
+            transform: translateY(0);
         }
 
         table {
@@ -183,16 +290,26 @@
 
         th {
             text-align: left;
-            padding: 1.2rem 2rem;
-            font-size: 0.85rem;
-            color: var(--text-dim);
+            padding: 1.3rem 2.2rem;
+            font-size: 0.78rem;
+            color: #64748b;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            background: rgba(3, 7, 18, 0.4);
+            border-bottom: 1px solid var(--glass-border);
         }
 
         td {
-            padding: 1.2rem 2rem;
+            padding: 1.4rem 2.2rem;
             border-top: 1px solid var(--glass-border);
+            color: #e2e8f0;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
         }
 
         .service-info {
@@ -202,25 +319,58 @@
         }
 
         .icon-box {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
+            width: 44px;
+            height: 44px;
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--primary-cyan);
+            color: var(--primary-teal);
+            font-size: 1.15rem;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
         }
 
         .badge {
-            padding: 4px 10px;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        .badge-success { background: rgba(72, 187, 120, 0.1); color: #48bb78; }
-        .badge-warn { background: rgba(237, 137, 54, 0.1); color: #ed8936; }
+        .badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .badge-success { 
+            background: rgba(16, 185, 129, 0.08); 
+            color: #34d399; 
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+        .badge-success::before {
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .badge-warn { 
+            background: rgba(245, 158, 11, 0.08); 
+            color: #fbbf24; 
+            border: 1px solid rgba(245, 158, 11, 0.15);
+        }
+        .badge-warn::before {
+            background: #f59e0b;
+            box-shadow: 0 0 8px #f59e0b;
+        }
 
         .actions {
             display: flex;
@@ -228,24 +378,31 @@
         }
 
         .btn-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            border: 1px solid var(--glass-border);
-            background: transparent;
-            color: var(--text-dim);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: #94a3b8;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             transition: all 0.2s ease;
+            outline: none;
         }
 
         .btn-icon:hover {
-            color: var(--text-main);
-            border-color: var(--text-dim);
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
         }
 
         .btn-delete:hover {
-            color: var(--accent-red);
-            border-color: var(--accent-red);
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.08);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
         }
 
         /* Modal Styles */
@@ -256,22 +413,25 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             z-index: 1000;
             align-items: center;
             justify-content: center;
         }
 
         .modal-content {
-            background: #0d1e2e;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--glass-border);
             width: 90%;
             max-width: 800px;
-            max-height: 90vh;
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 2.5rem;
+            max-height: 85vh;
+            border-radius: 28px;
+            padding: 2.8rem;
             overflow-y: auto;
+            color: #ffffff;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 45px rgba(6, 182, 212, 0.05);
         }
 
         .modal-header {
@@ -279,6 +439,19 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1.2rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            font-size: 1.6rem;
         }
 
         .modal-body form {
@@ -291,38 +464,63 @@
 
         .form-group label {
             display: block;
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary-teal);
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
         }
 
         .form-group input, .form-group textarea, .form-group select {
             width: 100%;
-            padding: 0.8rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            color: white;
+            padding: 0.9rem 1.1rem;
+            background: rgba(3, 7, 18, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: #ffffff;
             outline: none;
             box-sizing: border-box;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
         }
 
-        .form-group textarea { height: 100px; resize: vertical; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary-teal);
+            background: rgba(3, 7, 18, 0.85);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+        }
+
+        .form-group textarea { height: 110px; resize: vertical; line-height: 1.5; }
 
         .form-actions {
             margin-top: 2rem;
             display: flex;
             justify-content: flex-end;
             gap: 15px;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1.5rem;
         }
 
         .btn-cancel {
-            background: transparent;
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--glass-border);
-            color: var(--text-dim);
-            padding: 0.8rem 1.5rem;
-            border-radius: 10px;
+            color: #94a3b8;
+            padding: 0.85rem 1.8rem;
+            border-radius: 12px;
             cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border-color: rgba(255,255,255,0.15);
         }
 
         .loading-overlay {
@@ -331,7 +529,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: #060e17;
+            background: #020617;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -340,6 +538,13 @@
     </style>
 </head>
 <body>
+    <!-- Ambient Glowing Mesh Background -->
+    <div class="ambient-glow-wrapper">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
     <div id="loadingOverlay" class="loading-overlay">
         <i class="fas fa-circle-notch fa-spin fa-3x" style="color: var(--primary-cyan)"></i>
     </div>
@@ -354,6 +559,11 @@
             <li class="nav-item">
                 <a href="#" class="nav-link active" id="navServices">
                     <i class="fas fa-th-large"></i> Services
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="navPortfolio">
+                    <i class="fas fa-briefcase"></i> Portfolio
                 </a>
             </li>
             <li class="nav-item">
@@ -425,6 +635,17 @@
             </div>
         </div>
 
+        <div class="stats-grid" id="portfolioStats" style="display: none;">
+            <div class="stat-card">
+                <h3>Total Projects</h3>
+                <div class="value" id="countTotalProjects">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Featured Projects</h3>
+                <div class="value" id="countFeaturedProjects">0</div>
+            </div>
+        </div>
+
         <div class="stats-grid" id="offersStats" style="display: none;">
             <div class="stat-card">
                 <h3>Total Offers</h3>
@@ -459,6 +680,24 @@
             <div class="stat-card" style="border-left: 4px solid #10b981;">
                 <h3>Active Today</h3>
                 <div class="value" id="activeCustomers">0</div>
+            </div>
+        </div>
+
+        <div class="stats-grid" id="reviewsStats" style="display: none;">
+            <div class="stat-card" style="border-left: 4px solid var(--primary-cyan);">
+                <h3>Total Reviews</h3>
+                <div class="value" id="countTotalReviews">0</div>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid #ffd700;">
+                <h3>Average Rating</h3>
+                <div class="value" id="avgRating">4.9</div>
+            </div>
+        </div>
+
+        <div class="stats-grid" id="faqStats" style="display: none;">
+            <div class="stat-card" style="border-left: 4px solid var(--primary-teal);">
+                <h3>Total FAQs</h3>
+                <div class="value" id="countTotalFAQs">0</div>
             </div>
         </div>
 
@@ -507,6 +746,85 @@
                     </tr>
                 </thead>
                 <tbody id="offersBody">
+                    <!-- Rows injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Table Card for Portfolio -->
+        <div class="content-card" id="portfolioTableCard" style="display: none;">
+            <div class="card-header">
+                <div style="font-weight: 600; font-size: 1.1rem;">Company Portfolio Projects</div>
+                <div class="search-box" style="position: relative;">
+                    <i class="fas fa-search" style="position: absolute; left: 12px; top: 12px; color: var(--text-dim); font-size: 0.9rem;"></i>
+                    <input type="text" placeholder="Search portfolio..." id="searchPortfolioInput" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; padding: 10px 15px 10px 35px; min-width: 250px; outline: none;">
+                </div>
+            </div>
+            <table id="portfolioTable">
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Category</th>
+                        <th>Technologies</th>
+                        <th>Featured</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="portfolioBody">
+                    <!-- Rows injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Table Card for Reviews -->
+        <div class="content-card" id="reviewsTableCard" style="display: none;">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div style="font-weight: 600; font-size: 1.1rem;">Customer Reviews / Testimonials</div>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <div class="search-box" style="position: relative;">
+                        <i class="fas fa-search" style="position: absolute; left: 12px; top: 12px; color: var(--text-dim); font-size: 0.9rem;"></i>
+                        <input type="text" placeholder="Search reviews..." id="searchReviewInput" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; padding: 10px 15px 10px 35px; min-width: 250px; outline: none;">
+                    </div>
+                    <button type="button" class="btn-add" onclick="openReviewModal()" style="padding: 10px 16px; margin: 0; font-size: 0.85rem;"><i class="fas fa-plus"></i> NEW REVIEW</button>
+                </div>
+            </div>
+            <table id="reviewsTable">
+                <thead>
+                    <tr>
+                        <th>Client Name</th>
+                        <th>Company & Designation</th>
+                        <th>Rating</th>
+                        <th>Review Snippet</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="reviewsBody">
+                    <!-- Rows injected here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Table Card for FAQs -->
+        <div class="content-card" id="faqTableCard" style="display: none;">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div style="font-weight: 600; font-size: 1.1rem;">Frequently Asked Questions (FAQ)</div>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <div class="search-box" style="position: relative;">
+                        <i class="fas fa-search" style="position: absolute; left: 12px; top: 12px; color: var(--text-dim); font-size: 0.9rem;"></i>
+                        <input type="text" placeholder="Search FAQs..." id="searchFAQInput" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; padding: 10px 15px 10px 35px; min-width: 250px; outline: none;">
+                    </div>
+                    <button type="button" class="btn-add" onclick="openFAQModal()" style="padding: 10px 16px; margin: 0; font-size: 0.85rem;"><i class="fas fa-plus"></i> NEW FAQ</button>
+                </div>
+            </div>
+            <table id="faqTable">
+                <thead>
+                    <tr>
+                        <th>Question</th>
+                        <th>Answer Snippet</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="faqBody">
                     <!-- Rows injected here -->
                 </tbody>
             </table>
@@ -849,6 +1167,74 @@
         </div>
     </div>
 
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="reviewModalTitle">Add Client Review</h2>
+                <button class="btn-icon" onclick="closeReviewModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm" style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+                    <input type="hidden" id="reviewId">
+                    <div class="form-group">
+                        <label>CLIENT NAME</label>
+                        <input type="text" id="review_client_name" placeholder="Alexander H." required style="width:100%;">
+                    </div>
+                    <div class="form-group">
+                        <label>COMPANY & DESIGNATION</label>
+                        <input type="text" id="review_company" placeholder="CTO, LogiGlobe Solutions" required style="width:100%;">
+                    </div>
+                    <div class="form-group">
+                        <label>RATING (1-5 STARS)</label>
+                        <select id="review_rating" required style="width:100%;">
+                            <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+                            <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+                            <option value="3">⭐⭐⭐ (3 Stars)</option>
+                            <option value="2">⭐⭐ (2 Stars)</option>
+                            <option value="1">⭐ (1 Star)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>REVIEW TEXT</label>
+                        <textarea id="review_text" placeholder="Excellent custom software delivery..." required style="height: 120px; width:100%;"></textarea>
+                    </div>
+                    <div class="form-actions full-width" style="margin-top: 10px;">
+                        <button type="button" class="btn-cancel" onclick="closeReviewModal()">CANCEL</button>
+                        <button type="submit" class="btn-add" id="saveReviewBtn">SAVE REVIEW</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Modal -->
+    <div class="modal" id="faqModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="faqModalTitle">Add FAQ</h2>
+                <button class="btn-icon" onclick="closeFAQModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="faqForm" style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+                    <input type="hidden" id="faqId">
+                    <div class="form-group">
+                        <label>QUESTION</label>
+                        <input type="text" id="faq_question" placeholder="What is your process?" required style="width:100%;">
+                    </div>
+                    <div class="form-group">
+                        <label>ANSWER</label>
+                        <textarea id="faq_answer" placeholder="We employ a five-stage engineering cycle..." required style="height: 150px; width:100%;"></textarea>
+                    </div>
+                    <div class="form-actions full-width" style="margin-top: 10px;">
+                        <button type="button" class="btn-cancel" onclick="closeFAQModal()">CANCEL</button>
+                        <button type="submit" class="btn-add" id="saveFAQBtn">SAVE FAQ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Promotion Modal -->
     <div class="modal" id="promotionModal">
         <div class="modal-content" style="max-width: 600px;">
@@ -872,6 +1258,76 @@
                     <button type="button" class="btn-cancel" onclick="closePromotionModal()">CANCEL</button>
                     <button type="button" class="btn-add" id="launchPromoBtn" style="background: #8b5cf6;">LAUNCH GMAIL / EMAIL APP</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Modal -->
+    <div class="modal" id="portfolioModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="portfolioModalTitle">Create New Project</h2>
+                <button class="btn-icon" onclick="closePortfolioModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="portfolioForm">
+                    <input type="hidden" id="portfolioId">
+                    
+                    <div class="form-group">
+                        <label>PROJECT TITLE</label>
+                        <input type="text" id="portfolio_title" placeholder="e.g., LankaCare ERP System" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CATEGORY</label>
+                        <select id="portfolio_category" required>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Mobile App Development">Mobile App Development</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="POS Systems">POS Systems</option>
+                            <option value="Cloud Solutions">Cloud Solutions</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                            <option value="Branding">Branding</option>
+                            <option value="Software Solutions">Software Solutions</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>SHORT DESCRIPTION (2-3 lines)</label>
+                        <textarea id="portfolio_short_desc" required style="height: 60px;"></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>DETAILED DESCRIPTION (Comprehensive review)</label>
+                        <textarea id="portfolio_detailed_desc" required style="height: 120px;"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>IMAGE URL</label>
+                        <input type="url" id="portfolio_image_url" placeholder="https://images.unsplash.com/..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>FEATURED PROJECT?</label>
+                        <select id="portfolio_is_featured">
+                            <option value="false">No</option>
+                            <option value="true">Yes (Show on Home Slider)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>TECHNOLOGIES IMPLEMENTED (Comma separated)</label>
+                        <input type="text" id="portfolio_technologies" placeholder="React, Node.js, Express, PostgreSQL" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>LIVE DEMO LINK (Optional)</label>
+                        <input type="url" id="portfolio_demo_url" placeholder="https://demo.example.com">
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="button" class="btn-cancel" onclick="closePortfolioModal()">CANCEL</button>
+                        <button type="submit" class="btn-add" id="savePortfolioBtn">SAVE PROJECT</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

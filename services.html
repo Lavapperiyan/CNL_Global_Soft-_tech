@@ -34,6 +34,7 @@
 
     <!-- Custom Modern Tech Styles -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/background.css">
 
     <!-- Theme Toggle Script -->
     <script src="assets/theme.js"></script>
@@ -41,6 +42,13 @@
 </head>
 
 <body>
+    <!-- Ambient Glowing Mesh Background -->
+    <div class="ambient-glow-wrapper">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
     <!-- Accessibility Skip Link -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -49,28 +57,17 @@
         <div class="container nav-wrapper">
             <div class="logo">
                 <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="CNL Global Soft Tech Logo">
+                <span>CNL Global Soft Tech</span>
             </div>
             <ul class="nav-links" id="navLinks" role="menubar">
                 <li role="none"><a href="index.html" role="menuitem">Home</a></li>
                 <li role="none"><a href="services.html" role="menuitem" class="active">Services</a></li>
+                <li role="none"><a href="portfolio.html" role="menuitem">Portfolio</a></li>
                 <li role="none"><a href="about.html" role="menuitem">About</a></li>
                 <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
                 <li role="none"><a href="offers.html" role="menuitem" style="color: var(--primary-cyan); font-weight: 600;">Offers <i class="fas fa-tags"></i></a></li>
-                <li class="lang-selector" role="none">
-                    <select id="languageSelect" class="lang-dropdown" aria-label="Language selection">
-                        <option value="en">English</option>
-                        <option value="ta">Tamil</option>
-                        <option value="si">Sinhala</option>
-                    </select>
-                </li>
+                <li role="none"><a href="blog.html" role="menuitem">Blog</a></li>
                 <li role="none"><a href="#" onclick="openLoginModal(event)" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;" role="menuitem">Client Login</a></li>
-                <li role="none"><a href="contact.html" class="btn btn-primary cta-btn-nav" role="menuitem">Get In Touch</a>
-                </li>
-                <li role="none" style="display: flex; align-items: center;">
-                    <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                </li>
             </ul>
             <button class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false">
                 <span></span>
@@ -80,19 +77,365 @@
         </div>
     </nav>
 
-    <div style="height: 100px;"></div>
-
-    <!-- Services Section -->
-    <section id="services" class="section" aria-labelledby="services-heading">
-        <div class="container">
-            <div class="section-title">
-                <div class="section-badge" style="background: rgba(0, 156, 166, 0.2); color: var(--primary-teal);">Our Portfolio</div>
-                <h2 id="services-heading">Our <span class="highlight">Services</span></h2>
-                <p>13 comprehensive solutions to transform your business</p>
+    <!-- Services Hero Section -->
+    <style>
+        .services-hero-title {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: clamp(2.5rem, 5vw, 4.2rem) !important;
+            font-weight: 900 !important;
+            line-height: 1.15 !important;
+            margin-bottom: 1.5rem !important;
+            letter-spacing: -1px !important;
+            background: linear-gradient(135deg, #ffffff, var(--primary-cyan)) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+        }
+        @media (max-width: 992px) {
+            .services-hero-grid {
+                grid-template-columns: 1fr !important;
+                gap: 3rem !important;
+            }
+            .services-hero-left {
+                text-align: center !important;
+                align-items: center !important;
+            }
+        }
+    </style>
+    <section class="services-hero hero" id="main-content" data-aos="fade-down" style="min-height: auto; padding: 7rem 0 4rem 0; overflow: hidden; background: transparent; position: relative;">
+        <div class="hero-bg">
+            <div class="hero-shapes">
+                <div class="hero-shape hero-shape-1"></div>
+                <div class="hero-shape hero-shape-2"></div>
+                <div class="hero-shape hero-shape-3"></div>
             </div>
+        </div>
+        <div class="container" style="position: relative; z-index: 10; width: 100%;">
+            <div class="services-hero-grid" style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 4rem; align-items: center;">
+                <!-- Left Column: Content -->
+                <div class="services-hero-left" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+                    <div class="section-badge" style="margin-bottom: 1.5rem;">Service Catalog</div>
+                    <h1 class="services-hero-title">Custom Software & <br><span class="highlight">Enterprise Systems</span></h1>
+                    <p class="services-hero-subtitle text-muted" style="max-width: 600px; margin-bottom: 2.2rem; font-size: 1.15rem; line-height: 1.6;">Transform your business workflows with our comprehensive suite of modern IT services, optimized for efficiency and engineered for international scale.</p>
+                </div>
+                <!-- Right Column: Visual Telemetry System cover image -->
+                <div class="services-hero-right" style="display: flex; justify-content: center; position: relative;">
+                    <div class="hero-visual-image-wrapper">
+                        <div class="hero-image-glow-behind"></div>
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Telemetry Operation Analytics" class="hero-visual-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ SERVICES MODERN UI STYLES ══ -->
+    <style>
+        /* Category Filters */
+        .services-filters {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+        .services-filter-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 229, 255, 0.12);
+            color: #a0aec0;
+            padding: 0.65rem 1.6rem;
+            border-radius: 30px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .services-filter-btn:hover {
+            border-color: rgba(0, 229, 255, 0.3);
+            color: #fff;
+            background: rgba(0, 229, 255, 0.03);
+            transform: translateY(-1px);
+        }
+        .services-filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-teal));
+            border-color: transparent;
+            color: #030712;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.25);
+        }
+
+        /* Search Bar */
+        .search-wrapper {
+            position: relative;
+            max-width: 650px;
+            margin: 0 auto 3rem auto;
+        }
+        .search-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1.1rem;
+            pointer-events: none;
+            transition: color 0.3s ease;
+        }
+        .search-input-premium {
+            width: 100%;
+            padding: 1.1rem 1.5rem 1.1rem 55px;
+            background: rgba(3, 7, 18, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 229, 255, 0.08);
+            border-radius: 30px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .search-input-premium:focus {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.15);
+            background: rgba(3, 7, 18, 0.6);
+        }
+        .search-wrapper:focus-within i {
+            color: var(--primary-cyan);
+        }
+
+        /* Service Cards Premium Tweaks */
+        .service-card-price {
+            margin-top: 1.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-service-get {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            color: #fff;
+            padding: 0.55rem 1.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-card:hover .btn-service-get {
+            background: var(--primary-cyan);
+            border-color: transparent;
+            color: #030712;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        /* Service Process Blocks */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+        @media (max-width: 992px) {
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .process-card {
+            background: rgba(3, 7, 18, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 2.2rem 1.8rem;
+            position: relative;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .process-card:hover {
+            border-color: rgba(0, 229, 255, 0.15);
+            background: rgba(3, 7, 18, 0.5);
+            transform: translateY(-4px);
+        }
+        .process-step {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-teal));
+            color: #030712;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+        }
+        .process-icon {
+            font-size: 2rem;
+            color: var(--primary-cyan);
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        /* CTA Section Button Hover Sheen and Scaling */
+        .cta-btn-primary {
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-teal)) !important;
+            color: #030712 !important;
+            border: none !important;
+            position: relative !important;
+            overflow: hidden !important;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease !important;
+            text-decoration: none !important;
+        }
+        .cta-btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s ease;
+        }
+        .cta-btn-primary:hover {
+            transform: scale(1.05) !important;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.4) !important;
+        }
+        .cta-btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .cta-btn-outline {
+            background: rgba(255, 255, 255, 0.03) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border: 1px solid rgba(0, 229, 255, 0.25) !important;
+            color: #fff !important;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease !important;
+            text-decoration: none !important;
+        }
+        .cta-btn-outline:hover {
+            transform: scale(1.05) !important;
+            background-color: rgba(0, 229, 255, 0.08) !important;
+            border-color: var(--primary-cyan) !important;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.15) !important;
+        }
+    </style>
+
+    <!-- Services Catalog Grid Section -->
+    <section id="services" class="section" aria-labelledby="services-heading" style="padding-top: 1rem; position: relative;">
+        <div class="container">
+            
+            <!-- Search & Filters -->
+            <div class="search-wrapper" data-aos="fade-up">
+                <i class="fas fa-search"></i>
+                <input type="text" id="servicesSearch" class="search-input-premium" placeholder="Search services by title, technology, or keywords..." aria-label="Search services">
+            </div>
+
+            <div class="services-filters" data-aos="fade-up" data-aos-delay="50">
+                <button class="services-filter-btn active" data-category="all">All Services</button>
+                <button class="services-filter-btn" data-category="software">Software &amp; Web3</button>
+                <button class="services-filter-btn" data-category="web">Web Development</button>
+                <button class="services-filter-btn" data-category="mobile">Mobile Apps</button>
+                <button class="services-filter-btn" data-category="cloud">Cloud &amp; DevOps</button>
+                <button class="services-filter-btn" data-category="support">Support &amp; Security</button>
+            </div>
+
+            <!-- Dynamic Services Catalog Grid -->
             <div class="services-grid" id="servicesGrid" role="region" aria-label="Services offered">
-                <!-- Data loaded dynamically from Supabase -->
-                <p class="loading-state">Initializing secure connection to services...</p>
+                <!-- Fallback pre-rendered cards rendered here instantly and synchronized dynamically -->
+                <p class="loading-state">Initializing secure connection to catalog...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ DELIVERY PROCESS SECTION ══ -->
+    <section class="section delivery-process-section" style="padding: 6rem 0; background: linear-gradient(180deg, transparent, rgba(0, 229, 255, 0.01) 50%, transparent 100%); position: relative;">
+        <!-- Top neon glowing separator -->
+        <div style="position: absolute; top: 0; left: 10%; width: 80%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.15), transparent);"></div>
+        
+        <div class="container">
+            <div class="section-title" data-aos="fade-down" style="text-align: center; margin-bottom: 5rem;">
+                <div class="section-badge" style="background: rgba(0, 229, 255, 0.06); color: var(--primary-cyan); border: 1px solid rgba(0, 229, 255, 0.15); margin-bottom: 1.5rem; display: inline-block;">Our Process</div>
+                <h2>How We <span class="highlight">Deliver Excellence</span></h2>
+                <p>A systematic, transparent, and high-performance engineering framework built to scale from blueprint to production launch.</p>
+            </div>
+            
+            <div class="process-grid">
+                <!-- Process Step 1 -->
+                <div class="process-card" data-aos="fade-up">
+                    <div class="process-step">1</div>
+                    <div class="process-icon"><i class="fas fa-comments"></i></div>
+                    <h3 style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #fff; font-size: 1.25rem; margin-bottom: 0.8rem;">1. Discovery &amp; Scope</h3>
+                    <p style="color: rgba(255,255,255,0.65); font-size: 0.92rem; line-height: 1.6; margin: 0;">We consult extensively to outline your business goals, identify bottlenecks, and map strict technical requirements.</p>
+                </div>
+                
+                <!-- Process Step 2 -->
+                <div class="process-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-step">2</div>
+                    <div class="process-icon"><i class="fas fa-bezier-curve"></i></div>
+                    <h3 style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #fff; font-size: 1.25rem; margin-bottom: 0.8rem;">2. Prototyping &amp; UX</h3>
+                    <p style="color: rgba(255,255,255,0.65); font-size: 0.92rem; line-height: 1.6; margin: 0;">We build high-fidelity interactive wireframes and premium glassmorphic UI visual designs for your early audit.</p>
+                </div>
+                
+                <!-- Process Step 3 -->
+                <div class="process-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-step">3</div>
+                    <div class="process-icon"><i class="fas fa-code"></i></div>
+                    <h3 style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #fff; font-size: 1.25rem; margin-bottom: 0.8rem;">3. Sprint Development</h3>
+                    <p style="color: rgba(255,255,255,0.65); font-size: 0.92rem; line-height: 1.6; margin: 0;">We engineer your product in weekly agile sprints, conducting regular testing, secure builds, and weekly progress reviews.</p>
+                </div>
+                
+                <!-- Process Step 4 -->
+                <div class="process-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-step">4</div>
+                    <div class="process-icon"><i class="fas fa-rocket"></i></div>
+                    <h3 style="font-family: 'Outfit', sans-serif; font-weight: 700; color: #fff; font-size: 1.25rem; margin-bottom: 0.8rem;">4. Deployment &amp; Support</h3>
+                    <p style="color: rgba(255,255,255,0.65); font-size: 0.92rem; line-height: 1.6; margin: 0;">We deploy to secure cloud containers, configure telemetry alerts, and provide ongoing 24/7 technical maintenance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ CALL TO ACTION SECTION ══ -->
+    <section class="section cta-section" style="padding: 6rem 0; position: relative; overflow: hidden; background: transparent;">
+        <!-- Neon glowing orbs behind CTA -->
+        <div style="position: absolute; bottom: -10%; left: 30%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0, 229, 255, 0.08) 0%, transparent 70%); filter: blur(80px); pointer-events: none; z-index: 1;"></div>
+        <div style="position: absolute; top: -10%; right: 10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0, 156, 166, 0.05) 0%, transparent 70%); filter: blur(80px); pointer-events: none; z-index: 1;"></div>
+        
+        <div class="container" style="position: relative; z-index: 10;">
+            <div class="cta-glass-box" data-aos="zoom-in" style="background: rgba(3, 7, 18, 0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 229, 255, 0.12); border-radius: 28px; padding: 4.5rem 3rem; text-align: center; max-width: 1100px; margin: 0 auto; box-shadow: 0 25px 60px rgba(0,0,0,0.5); position: relative; overflow: hidden;">
+                <!-- Glowing border pulse -->
+                <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.4), transparent);"></div>
+                
+                <div style="max-width: 750px; margin: 0 auto;">
+                    <div class="section-badge" style="background: rgba(0, 229, 255, 0.06); color: var(--primary-cyan); border: 1px solid rgba(0, 229, 255, 0.15); margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-cube"></i> Bespoke Software Engineering
+                    </div>
+                    <h2 class="cta-h2" style="font-family: 'Outfit', sans-serif; font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -0.5px;">
+                        Ready to Start <br><span class="highlight">Your Project?</span>
+                    </h2>
+                    <p style="color: rgba(255,255,255,0.75); font-size: 1.15rem; line-height: 1.7; margin-bottom: 3.2rem;">
+                        Let us build your next scalable web application, mobile product, custom ERP suite, or secure cloud infrastructure. Connect with our expert team today.
+                    </p>
+                    <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="contact.html" class="cta-btn-primary btn-capsule" style="padding: 1rem 2.6rem; font-size: 1.02rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 0 25px rgba(0, 229, 255, 0.25);">
+                            Contact Us <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#" onclick="openLoginModal(event)" class="cta-btn-outline btn-capsule" style="padding: 1rem 2.6rem; font-size: 1.02rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                            Schedule Call <i class="fas fa-phone-alt"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -272,9 +615,161 @@
     <script>
         // Use global _supabase from auth.js
 
-        async function loadServices() {
+        const fallbackServices = [
+            {
+                id: "service-1",
+                title: "Custom Software Engineering",
+                icon: "fa-laptop-code",
+                category: "software",
+                short_desc: "Bespoke enterprise systems, database automation, and scalable software engines tailored to your business operations.",
+                price: "$2,500"
+            },
+            {
+                id: "service-2",
+                title: "Next-Gen Web Applications",
+                icon: "fa-globe",
+                category: "web",
+                short_desc: "High-performance, secure, responsive web platforms built with React, Next.js, and modern backends.",
+                price: "$1,500"
+            },
+            {
+                id: "service-3",
+                title: "Mobile App Development",
+                icon: "fa-mobile-alt",
+                category: "mobile",
+                short_desc: "Native and cross-platform iOS and Android apps engineered with React Native or Flutter for flawless user engagement.",
+                price: "$2,000"
+            },
+            {
+                id: "service-4",
+                title: "Cloud Migration & DevOps",
+                icon: "fa-cloud",
+                category: "cloud",
+                short_desc: "Secure cloud migrations, automated deployment pipelines (CI/CD), and high-availability infrastructure on AWS & Azure.",
+                price: "$1,800"
+            },
+            {
+                id: "service-5",
+                title: "Retail POS & ERP Solutions",
+                icon: "fa-cash-register",
+                category: "pos",
+                short_desc: "Advanced retail POS engines, inventory trackers, and billing portals with real-time analytics.",
+                price: "$1,200"
+            },
+            {
+                id: "service-6",
+                title: "UI/UX Product Design",
+                icon: "fa-palette",
+                category: "design",
+                short_desc: "Stunning high-fidelity UI design, user research, wireframing, and interactive prototypes built to maximize conversions.",
+                price: "$800"
+            },
+            {
+                id: "service-7",
+                title: "24/7 Support & Maintenance",
+                icon: "fa-headset",
+                category: "support",
+                short_desc: "Continuous server monitoring, performance tuning, automated backups, and instant critical bug fixes.",
+                price: "$299/mo"
+            },
+            {
+                id: "service-8",
+                title: "E-Commerce Ecosystems",
+                icon: "fa-shopping-cart",
+                category: "web",
+                short_desc: "Bespoke online retail portals, payment gateway integrations, and multi-vendor inventory marketplaces.",
+                price: "$2,200"
+            },
+            {
+                id: "service-9",
+                title: "Cybersecurity Audit",
+                icon: "fa-shield-alt",
+                category: "support",
+                short_desc: "Comprehensive vulnerability assessments, penetration testing, data encryption setups, and GDPR/PCI alignments.",
+                price: "$1,500"
+            },
+            {
+                id: "service-10",
+                title: "Bespoke API Integrations",
+                icon: "fa-link",
+                category: "software",
+                short_desc: "Seamless REST/GraphQL API connections syncing third-party tools, ERP platforms, and customer databases.",
+                price: "$600"
+            },
+            {
+                id: "service-11",
+                title: "Database Architecture",
+                icon: "fa-database",
+                category: "cloud",
+                short_desc: "Ultra-fast relational and non-relational database design, query optimization, and secure clustering structures.",
+                price: "$1,000"
+            },
+            {
+                id: "service-12",
+                title: "Blockchain & Web3 Engineering",
+                icon: "fa-cube",
+                category: "software",
+                short_desc: "Decentralized app development, smart contracts development on EVM, and custom tokenomics consulting.",
+                price: "$4,000"
+            },
+            {
+                id: "service-13",
+                title: "SEO & Growth Strategy",
+                icon: "fa-chart-line",
+                category: "marketing",
+                short_desc: "High-impact search engine optimization campaigns, programmatic SEO, and data-driven marketing funnels.",
+                price: "$499/mo"
+            }
+        ];
+
+        let activeServices = [...fallbackServices];
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        function renderServices() {
             const grid = document.getElementById('servicesGrid');
+            if (!grid) return;
             
+            grid.innerHTML = '';
+            
+            const filtered = activeServices.filter(service => {
+                const matchesCategory = currentFilter === 'all' || service.category === currentFilter;
+                const matchesSearch = service.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      service.short_desc.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p class="loading-state" style="grid-column: 1 / -1; text-align: center;">No matching services found.</p>';
+                return;
+            }
+
+            filtered.forEach((service, index) => {
+                const card = `
+                    <article class="service-card" data-aos="fade-up" data-aos-delay="${(index % 3) * 100}">
+                        <div class="service-icon">
+                            <i class="fas ${service.icon}"></i>
+                        </div>
+                        <h3 style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.35rem; color: #fff; margin-bottom: 0.8rem;">${service.title}</h3>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">${service.short_desc}</p>
+                        <div class="service-card-price">
+                            <div>
+                                <span style="font-size: 0.72rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 2px;">Starts from</span>
+                                <span style="font-weight: 700; color: var(--primary-cyan); font-size: 1.15rem; font-family: 'Outfit', sans-serif;">${service.price}</span>
+                            </div>
+                            <a href="service-detail.html?id=${service.id}" class="btn-service-get">Get Quote</a>
+                        </div>
+                    </article>
+                `;
+                grid.insertAdjacentHTML('beforeend', card);
+            });
+            
+            if (typeof AOS !== 'undefined') {
+                AOS.refreshHard();
+            }
+        }
+
+        async function syncWithSupabase() {
             try {
                 const { data: services, error } = await _supabase
                     .from('services')
@@ -283,40 +778,53 @@
 
                 if (error) throw error;
 
-                if (!services || services.length === 0) {
-                    grid.innerHTML = '<p class="loading-state">No services found.</p>';
-                    return;
+                if (services && services.length > 0) {
+                    activeServices = services.map(service => {
+                        const priceSummary = service.pricing && service.pricing[0] 
+                            ? service.pricing[0].value + (service.pricing.length > 1 ? '+' : '')
+                            : 'Contact Us';
+                        return {
+                            id: service.id,
+                            title: service.title,
+                            icon: service.icon || "fa-cogs",
+                            category: service.category || "software",
+                            short_desc: service.short_desc,
+                            price: priceSummary
+                        };
+                    });
+                    renderServices();
                 }
-
-                grid.innerHTML = '';
-                services.forEach(service => {
-                    const priceSummary = service.pricing && service.pricing[0] 
-                        ? service.pricing[0].value + (service.pricing.length > 1 ? '+' : '')
-                        : 'Contact Us';
-
-                    const card = `
-                        <article class="service-card" data-aos="fade-up">
-                            <div class="service-icon">
-                                <i class="fas ${service.icon}"></i>
-                            </div>
-                            <h3>${service.title}</h3>
-                            <p>${service.short_desc}</p>
-                            <div class="service-card-price" style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">
-                                <span style="font-size: 0.8rem; color: #a0aec0; text-transform: uppercase;">Starts from</span>
-                                <div style="font-weight: 700; color: var(--primary-cyan); font-size: 1.1rem;">${priceSummary}</div>
-                            </div>
-                            <a href="service-detail.html?id=${service.id}" class="btn btn-service">Get Quote</a>
-                        </article>
-                    `;
-                    grid.insertAdjacentHTML('beforeend', card);
-                });
             } catch (error) {
-                console.error('Error loading services:', error);
-                grid.innerHTML = '<p class="loading-state">Error loading services. Please check your connection.</p>';
+                console.log('Supabase sync skipped/failed, keeping fallback database active:', error);
             }
         }
 
-        document.addEventListener('DOMContentLoaded', loadServices);
+        async function initServices() {
+            renderServices();
+            await syncWithSupabase();
+            
+            // Search Input handler
+            const searchInput = document.getElementById('servicesSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    renderServices();
+                });
+            }
+
+            // Category buttons handler
+            const filterBtns = document.querySelectorAll('.services-filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.getAttribute('data-category');
+                    renderServices();
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initServices);
 
         function openLoginModal(e) {
             e.preventDefault();
@@ -387,26 +895,20 @@
             });
         });
 
-        // Navbar background
+        // Navbar background transition
         window.addEventListener('scroll', function () {
             const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(10, 25, 41, 0.99)';
-                navbar.style.boxShadow = 'var(--shadow-sm)';
-            } else {
-                navbar.style.background = 'rgba(10, 25, 41, 0.97)';
-                navbar.style.boxShadow = 'none';
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(3, 7, 18, 0.95)';
+                    navbar.style.padding = '0.75rem 0';
+                    navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+                } else {
+                    navbar.style.background = 'rgba(3, 7, 18, 0.7)';
+                    navbar.style.padding = '1rem 0';
+                    navbar.style.boxShadow = 'none';
+                }
             }
-        });
-
-        // AOS
-        document.querySelectorAll('.service-card').forEach((card, index) => {
-            card.setAttribute('data-aos', 'fade-up');
-            card.setAttribute('data-aos-delay', (index % 3) * 100);
-        });
-
-        document.querySelectorAll('.section-title').forEach(title => {
-            title.setAttribute('data-aos', 'fade-down');
         });
     </script>
 

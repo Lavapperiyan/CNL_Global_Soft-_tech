@@ -17,7 +17,7 @@
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#003d82">
 
-    <title>CNL Global Soft Tech (PVT) LTD | Software & IT Solutions</title>
+    <title>About Us | CNL Global Soft Tech (PVT) LTD</title>
 
     <!-- Font Loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,16 +34,20 @@
 
     <!-- Custom Modern Tech Styles -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/background.css">
 
-    <!-- Supabase Library -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
     <!-- Theme Toggle Script -->
     <script src="assets/theme.js"></script>
     <script src="assets/contact-dynamic.js"></script>
 </head>
 
-<body>
+<body class="dark-theme">
+    <!-- Ambient Glowing Mesh Background (Admin Login Style) -->
+    <div class="ambient-glow-wrapper">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
     <!-- Accessibility Skip Link -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -52,28 +56,17 @@
         <div class="container nav-wrapper">
             <div class="logo">
                 <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="CNL Global Soft Tech Logo">
+                <span>CNL Global Soft Tech</span>
             </div>
             <ul class="nav-links" id="navLinks" role="menubar">
                 <li role="none"><a href="index.html" role="menuitem">Home</a></li>
                 <li role="none"><a href="services.html" role="menuitem">Services</a></li>
-                <li role="none"><a href="about.html" role="menuitem">About</a></li>
+                <li role="none"><a href="portfolio.html" role="menuitem">Portfolio</a></li>
+                <li role="none"><a href="about.html" role="menuitem" class="active">About</a></li>
                 <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
                 <li role="none"><a href="offers.html" role="menuitem" style="color: var(--primary-cyan); font-weight: 600;">Offers <i class="fas fa-tags"></i></a></li>
-                <li class="lang-selector" role="none">
-                    <select id="languageSelect" class="lang-dropdown" aria-label="Language selection">
-                        <option value="en">English</option>
-                        <option value="ta">Tamil</option>
-                        <option value="si">Sinhala</option>
-                    </select>
-                </li>
+                <li role="none"><a href="blog.html" role="menuitem">Blog</a></li>
                 <li role="none"><a href="#" onclick="openLoginModal(event)" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;" role="menuitem">Client Login</a></li>
-                <li role="none"><a href="contact.html" class="btn btn-primary cta-btn-nav" role="menuitem">Get In Touch</a>
-                </li>
-                <li role="none" style="display: flex; align-items: center;">
-                    <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                </li>
             </ul>
             <button class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false">
                 <span></span>
@@ -83,15 +76,437 @@
         </div>
     </nav>
 
-    <div style="height: 100px;"></div>
-<!-- About Section -->
-    <section class="section" style="text-align: center;">
-        <div class="container" style="max-width: 1000px; margin: 0 auto; text-align: left;">
-            <div class="section-badge" style="margin: 0 auto 1rem auto; display: table;">About Us</div>
-            <h2 id="aboutUsTitle" style="text-align: center; margin-bottom: 2rem;">CNL Global Soft Tech (PVT) LTD</h2>
-            <p id="aboutUsDesc" style="font-size: 1.15rem; line-height: 1.8; margin: 1.5rem auto; text-align: justify;">
-                <i class="fas fa-spinner fa-spin"></i> Loading company information...
-            </p>
+    <!-- ══ SCOPED PROFESSIONAL ABOUT PAGES STYLES ══ -->
+    <style>
+        .about-hero-title {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: clamp(2.5rem, 5vw, 4.2rem) !important;
+            font-weight: 900 !important;
+            line-height: 1.15 !important;
+            margin-bottom: 1.5rem !important;
+            letter-spacing: -1px !important;
+            background: linear-gradient(135deg, #ffffff, var(--primary-cyan)) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+        }
+        @media (max-width: 992px) {
+            .about-hero-grid {
+                grid-template-columns: 1fr !important;
+                gap: 3rem !important;
+            }
+            .about-hero-left {
+                text-align: center !important;
+                align-items: center !important;
+            }
+        }
+
+        /* Achievements stats */
+        .about-stats-container {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+            gap: 2rem !important;
+            margin: 2rem 0 !important;
+        }
+        .about-stat-card {
+            background: rgba(3, 7, 18, 0.4) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border: 1px solid rgba(0, 229, 255, 0.08) !important;
+            border-radius: 16px !important;
+            padding: 2.2rem 2rem !important;
+            text-align: center !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .about-stat-card:hover {
+            transform: translateY(-5px) !important;
+            border-color: rgba(0, 229, 255, 0.25) !important;
+            box-shadow: 0 15px 35px rgba(0, 229, 255, 0.05) !important;
+        }
+        .about-stat-number {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: 2.8rem !important;
+            font-weight: 900 !important;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-teal)) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            margin-bottom: 0.5rem !important;
+        }
+        .about-stat-label {
+            font-size: 0.92rem !important;
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.8px !important;
+        }
+
+        /* Vision & Mission Double Card */
+        .about-vision-mission-grid {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 3rem !important;
+            margin: 4rem 0 !important;
+        }
+        @media (max-width: 768px) {
+            .about-vision-mission-grid {
+                grid-template-columns: 1fr !important;
+                gap: 2.2rem !important;
+            }
+        }
+        .about-glass-card {
+            background: rgba(3, 7, 18, 0.35) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(0, 229, 255, 0.08) !important;
+            border-radius: 20px !important;
+            padding: 3.5rem 3rem !important;
+            position: relative !important;
+            overflow: hidden !important;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .about-glass-card:hover {
+            border-color: rgba(0, 229, 255, 0.3) !important;
+            transform: translateY(-4px) !important;
+            box-shadow: 0 20px 45px rgba(0, 229, 255, 0.04) !important;
+        }
+        .about-glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .about-glass-card:hover::before {
+            opacity: 1;
+        }
+        .about-card-icon {
+            width: 55px !important;
+            height: 55px !important;
+            border-radius: 50% !important;
+            background: rgba(0, 229, 255, 0.08) !important;
+            border: 1px solid rgba(0, 229, 255, 0.25) !important;
+            color: var(--primary-cyan) !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1.5rem !important;
+            margin-bottom: 2rem !important;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.15) !important;
+        }
+        .about-card-title {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: 1.8rem !important;
+            font-weight: 800 !important;
+            color: #fff !important;
+            margin-bottom: 1.2rem !important;
+            letter-spacing: -0.3px !important;
+        }
+        .about-card-text {
+            color: rgba(255, 255, 255, 0.72) !important;
+            line-height: 1.75 !important;
+            font-size: 1.05rem !important;
+        }
+
+        /* Core Values Section */
+        .about-values-grid {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+            gap: 2.2rem !important;
+            margin: 3rem 0 !important;
+        }
+        .about-value-card {
+            background: rgba(3, 7, 18, 0.35) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border: 1px solid rgba(0, 229, 255, 0.06) !important;
+            border-radius: 18px !important;
+            padding: 2.5rem 2rem !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .about-value-card:hover {
+            transform: translateY(-5px) !important;
+            border-color: rgba(0, 229, 255, 0.22) !important;
+            box-shadow: 0 15px 35px rgba(0, 229, 255, 0.03) !important;
+        }
+        .about-value-icon {
+            font-size: 1.8rem !important;
+            color: var(--primary-teal) !important;
+            margin-bottom: 1.5rem !important;
+            display: inline-block !important;
+        }
+        .about-value-title {
+            font-family: 'Outfit', sans-serif !important;
+            font-weight: 700 !important;
+            font-size: 1.28rem !important;
+            color: #fff !important;
+            margin-bottom: 0.8rem !important;
+        }
+        .about-value-text {
+            color: rgba(255, 255, 255, 0.65) !important;
+            font-size: 0.95rem !important;
+            line-height: 1.6 !important;
+        }
+
+        /* Meet Our Team Section */
+        .about-team-grid {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+            gap: 3rem !important;
+            margin: 3rem 0 !important;
+        }
+        .about-team-card {
+            background: rgba(3, 7, 18, 0.4) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(0, 229, 255, 0.08) !important;
+            border-radius: 20px !important;
+            padding: 3rem 2.2rem !important;
+            text-align: center !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .about-team-card:hover {
+            border-color: rgba(0, 229, 255, 0.3) !important;
+            transform: translateY(-6px) !important;
+            box-shadow: 0 25px 50px rgba(0, 229, 255, 0.05) !important;
+        }
+        .about-team-avatar-wrapper {
+            position: relative !important;
+            width: 110px !important;
+            height: 110px !important;
+            margin: 0 auto 1.8rem auto !important;
+        }
+        .about-team-avatar {
+            width: 100% !important;
+            height: 100% !important;
+            border-radius: 50% !important;
+            border: 2px solid rgba(0, 229, 255, 0.25) !important;
+            object-fit: cover !important;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.15) !important;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+        }
+        .about-team-card:hover .about-team-avatar {
+            border-color: var(--primary-cyan) !important;
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.35) !important;
+        }
+        .about-team-name {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: 1.45rem !important;
+            font-weight: 700 !important;
+            color: #fff !important;
+            margin-bottom: 0.4rem !important;
+        }
+        .about-team-role {
+            font-family: 'Inter', sans-serif !important;
+            font-size: 0.88rem !important;
+            font-weight: 600 !important;
+            color: var(--primary-cyan) !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.8px !important;
+            margin-bottom: 1.2rem !important;
+        }
+        .about-team-bio {
+            color: rgba(255, 255, 255, 0.68) !important;
+            font-size: 0.95rem !important;
+            line-height: 1.65 !important;
+        }
+
+        /* About Scoped CTA Section */
+        .cta-about-box {
+            background: rgba(3, 7, 18, 0.4) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(0, 229, 255, 0.12) !important;
+            border-radius: 28px !important;
+            padding: 4.5rem 3rem !important;
+            text-align: center !important;
+            max-width: 1100px !important;
+            margin: 4rem auto 2rem auto !important;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5) !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+    </style>
+
+    <!-- About Hero Section -->
+    <section class="about-hero hero" id="main-content" data-aos="fade-down" style="min-height: auto; padding: 7rem 0 4rem 0; overflow: hidden; background: transparent; position: relative;">
+        <div class="hero-bg">
+            <div class="hero-shapes">
+                <div class="hero-shape hero-shape-1"></div>
+                <div class="hero-shape hero-shape-2"></div>
+                <div class="hero-shape hero-shape-3"></div>
+            </div>
+        </div>
+        <div class="container" style="position: relative; z-index: 10; width: 100%;">
+            <div class="about-hero-grid" style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 4rem; align-items: center;">
+                <!-- Left Column: Content -->
+                <div class="about-hero-left" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+                    <div class="section-badge" style="margin-bottom: 1.5rem;">Who We Are</div>
+                    <h2 id="aboutUsTitle" class="about-hero-title">CNL Global Soft Tech (PVT) LTD</h2>
+                    <p id="aboutUsDesc" style="max-width: 600px; margin-bottom: 2.2rem; font-size: 1.15rem; line-height: 1.8; color: var(--text-muted); text-align: justify;">
+                        At CNL Global Soft Tech (PVT) LTD, we are dedicated to delivering cutting-edge software solutions, cloud transformations, and robust IT consulting services. Engineered for global scale and optimized for maximum efficiency, we help modern enterprises automate complex workflows, scale operations, and pioneer future-proof digital products.
+                    </p>
+                </div>
+                <!-- Right Column: Visual Telemetry System cover image -->
+                <div class="about-hero-right" style="display: flex; justify-content: center; position: relative;">
+                    <div class="hero-visual-image-wrapper">
+                         <div class="hero-image-glow-behind"></div>
+                         <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Global Technology Satellite Network" class="hero-visual-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Row Section -->
+    <section class="section about-stats-section" style="padding: 2rem 0; position: relative;">
+        <div class="container">
+            <div class="about-stats-container">
+                <div class="about-stat-card" data-aos="fade-up">
+                    <div class="about-stat-number">100+</div>
+                    <div class="about-stat-label">Projects Completed</div>
+                </div>
+                <div class="about-stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="about-stat-number">98%</div>
+                    <div class="about-stat-label">Client Retention</div>
+                </div>
+                <div class="about-stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="about-stat-number">99.9%</div>
+                    <div class="about-stat-label">Platform Uptime</div>
+                </div>
+                <div class="about-stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="about-stat-number">50+</div>
+                    <div class="about-stat-label">Global Clients</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="section about-vision-section" style="padding: 4rem 0; position: relative;">
+        <div class="container">
+            <div class="about-vision-mission-grid">
+                <!-- Vision -->
+                <div class="about-glass-card" data-aos="fade-right">
+                    <div class="about-card-icon"><i class="fas fa-eye"></i></div>
+                    <h3 class="about-glass-title about-card-title">Our Vision</h3>
+                    <p class="about-card-text">To be the global catalyst of digital transformation, empowering enterprises with resilient, secure, and state-of-the-art custom software environments that drive absolute operational efficiency.</p>
+                </div>
+                <!-- Mission -->
+                <div class="about-glass-card" data-aos="fade-left">
+                    <div class="about-card-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="about-glass-title about-card-title">Our Mission</h3>
+                    <p class="about-card-text">To engineer high-performance, robust, and scalable software applications and cloud ecosystems, maintaining an unwavering commitment to client success and continuous technical excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="section about-values-section" style="padding: 4rem 0; position: relative;">
+        <div class="container">
+            <div class="section-title" data-aos="fade-down" style="text-align: center; margin-bottom: 4rem;">
+                <div class="section-badge" style="background: rgba(0, 229, 255, 0.06); color: var(--primary-cyan); border: 1px solid rgba(0, 229, 255, 0.15); margin-bottom: 1.5rem; display: inline-block;">Core Drivers</div>
+                <h2>What Drives <span class="highlight">Our Engineering</span></h2>
+            </div>
+            
+            <div class="about-values-grid">
+                <!-- Value 1 -->
+                <div class="about-value-card" data-aos="fade-up">
+                    <div class="about-value-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="about-value-title">Constant Innovation</h3>
+                    <p class="about-value-text">We constantly pioneer next-gen frameworks, custom engines, and intelligent automations to keep your business ahead of the curve.</p>
+                </div>
+                <!-- Value 2 -->
+                <div class="about-value-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="about-value-icon"><i class="fas fa-award"></i></div>
+                    <h3 class="about-value-title">Engineering Excellence</h3>
+                    <p class="about-value-text">We uphold absolute programming rigor, automated test suites, and clean documentation for highly maintainable platforms.</p>
+                </div>
+                <!-- Value 3 -->
+                <div class="about-value-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="about-value-icon"><i class="fas fa-handshake"></i></div>
+                    <h3 class="about-value-title">Client Commitment</h3>
+                    <p class="about-value-text">We collaborate closely with our clients, engineering custom software designed to solve actual operational bottlenecks.</p>
+                </div>
+                <!-- Value 4 -->
+                <div class="about-value-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="about-value-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="about-value-title">Absolute Security</h3>
+                    <p class="about-value-text">We weave security and database compliance (GDPR, PCI) into the core fabric of our software, protecting vital digital assets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Team Section -->
+    <section class="section about-team-section" style="padding: 4rem 0; position: relative;">
+        <div class="container">
+            <div class="section-title" data-aos="fade-down" style="text-align: center; margin-bottom: 4rem;">
+                <div class="section-badge" style="background: rgba(0, 229, 255, 0.06); color: var(--primary-cyan); border: 1px solid rgba(0, 229, 255, 0.15); margin-bottom: 1.5rem; display: inline-block;">Our Leadership</div>
+                <h2>Meet the <span class="highlight">A-Team Architects</span></h2>
+            </div>
+
+            <div class="about-team-grid">
+                <!-- Member 1 -->
+                <div class="about-team-card" data-aos="fade-up">
+                    <div class="about-team-avatar-wrapper">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Lavapperiyan avatar" class="about-team-avatar">
+                    </div>
+                    <h3 class="about-team-name">Lavapperiyan</h3>
+                    <div class="about-team-role">Founder &amp; Lead Tech Architect</div>
+                    <p class="about-team-bio">A visionary technical expert driving CNL's enterprise platform architectures, Web3 structures, and corporate software strategies.</p>
+                </div>
+                <!-- Member 2 -->
+                <div class="about-team-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="about-team-avatar-wrapper">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Sophia Vance avatar" class="about-team-avatar">
+                    </div>
+                    <h3 class="about-team-name">Sophia Vance</h3>
+                    <div class="about-team-role">Chief Operations Director</div>
+                    <p class="about-team-bio">Managing scrum execution, customer success programs, and client project roadmaps with continuous sprint deliveries.</p>
+                </div>
+                <!-- Member 3 -->
+                <div class="about-team-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="about-team-avatar-wrapper">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Marcus Brody avatar" class="about-team-avatar">
+                    </div>
+                    <h3 class="about-team-name">Marcus Brody</h3>
+                    <div class="about-team-role">Lead Cybersecurity Engineer</div>
+                    <p class="about-team-bio">Securing cloud infrastructures, conducting penetration audits, and configuring robust data encryption setups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Embedded CTA Section -->
+    <section class="section about-cta-section" style="padding: 4rem 0; position: relative; overflow: hidden;">
+        <div class="container" style="position: relative; z-index: 10;">
+            <div class="cta-about-box" data-aos="zoom-in">
+                <!-- Glowing border pulse -->
+                <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.4), transparent);"></div>
+                
+                <div style="max-width: 750px; margin: 0 auto;">
+                    <h2 style="font-family: 'Outfit', sans-serif; font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -0.5px;">
+                        Ready to Partner <br>with <span class="highlight">CNL Global?</span>
+                    </h2>
+                    <p style="color: rgba(255,255,255,0.75); font-size: 1.15rem; line-height: 1.7; margin-bottom: 3.2rem;">
+                        Let us build your next bespoke enterprise system, high-performance web platform, native mobile app, or secure database structure. Reach out to our lead architect today.
+                    </p>
+                    <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="contact.html" class="btn btn-primary" style="padding: 1rem 2.6rem; border-radius: 30px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 0 25px rgba(0, 229, 255, 0.25); text-decoration: none;">
+                            Contact Us <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="portfolio.html" class="btn btn-outline" style="padding: 1rem 2.6rem; border-radius: 30px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                            Explore Portfolio <i class="fas fa-folder-open"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -163,8 +578,6 @@
     <a href="#" class="floating-whatsapp dynamic-wa" target="_blank" aria-label="Chat on WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
-
-
 
     <!-- Customer Login Modal -->
     <div id="loginModal" class="modal">
@@ -333,15 +746,19 @@
             });
         });
 
-        // Navbar background on scroll
+        // Navbar backdrop transition
         window.addEventListener('scroll', function () {
             const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(10, 25, 41, 0.99)';
-                navbar.style.boxShadow = 'var(--shadow-sm)';
-            } else {
-                navbar.style.background = 'rgba(10, 25, 41, 0.97)';
-                navbar.style.boxShadow = 'none';
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(3, 7, 18, 0.95)';
+                    navbar.style.padding = '0.75rem 0';
+                    navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+                } else {
+                    navbar.style.background = 'rgba(3, 7, 18, 0.7)';
+                    navbar.style.padding = '1rem 0';
+                    navbar.style.boxShadow = 'none';
+                }
             }
         });
 
@@ -356,25 +773,24 @@
             });
         }
 
-        // Language selector (placeholder)
-        document.getElementById('languageSelect').addEventListener('change', function (e) {
-            console.log('Language changed to:', e.target.value);
-            // Implement language switching logic here
-        });
-
-        // Add animation on scroll classes dynamically to service cards
-        document.querySelectorAll('.service-card').forEach((card, index) => {
+        // Add animation on scroll classes dynamically to elements
+        document.querySelectorAll('.about-stat-card').forEach((card, index) => {
             card.setAttribute('data-aos', 'fade-up');
-            card.setAttribute('data-aos-delay', (index % 3) * 100);
+            card.setAttribute('data-aos-delay', index * 100);
         });
 
-        document.querySelectorAll('.section-title').forEach(title => {
-            title.setAttribute('data-aos', 'fade-down');
+        document.querySelectorAll('.about-glass-card').forEach((card, index) => {
+            card.setAttribute('data-aos', index === 0 ? 'fade-right' : 'fade-left');
         });
 
-        document.querySelectorAll('.contact-item').forEach((item, index) => {
-            item.setAttribute('data-aos', 'fade-up');
-            item.setAttribute('data-aos-delay', index * 100);
+        document.querySelectorAll('.about-value-card').forEach((card, index) => {
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', (index % 4) * 100);
+        });
+
+        document.querySelectorAll('.about-team-card').forEach((card, index) => {
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', index * 100);
         });
     </script>
 
@@ -392,7 +808,7 @@
         });
     </script>
     <script>
-        // Fetch About Us content
+        // Fetch About Us content from Supabase
         const supabaseUrlAbout = 'https://caiambiptiuuxtdyacmx.supabase.co/rest/v1/about_content?select=*&id=eq.1';
         const supabaseKeyAbout = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhaWFtYmlwdGl1dXh0ZHlhY214Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU2NjAwMzYsImV4cCI6MjA5MTIzNjAzNn0.V60E1xXqvICAFS8RKP_2DFLWm2SVcZ9WcxmdE1QTDS4';
 
@@ -415,17 +831,10 @@
                         let descHtml = aboutData.description || '';
                         descHtml = descHtml.replace(/\n/g, '<br>');
                         document.getElementById('aboutUsDesc').innerHTML = descHtml;
-                    } else {
-                        // Fallback text if table is empty
-                        document.getElementById('aboutUsTitle').innerText = 'CNL Global Soft Tech (PVT) LTD';
-                        document.getElementById('aboutUsDesc').innerText = 'Established as a leading technology solutions provider...';
                     }
-                } else {
-                    document.getElementById('aboutUsDesc').innerText = 'Failed to load company information.';
                 }
             } catch (err) {
                 console.error('Error fetching about content:', err);
-                document.getElementById('aboutUsDesc').innerText = 'Failed to load company information.';
             }
         }
 
@@ -434,4 +843,3 @@
 </body>
 
 </html>
-

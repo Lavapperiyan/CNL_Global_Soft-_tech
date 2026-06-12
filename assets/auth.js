@@ -115,33 +115,8 @@ async function syncProfile(user) {
 async function checkSession() {
     const { data: { session } } = await _supabase.auth.getSession();
     const navLinks = document.getElementById('navLinks');
-    const path = window.location.pathname;
-    const isRestrictedPage = path.includes('services.html') || path.includes('offers.html');
+    // No more page restrictions for services or offers
 
-    // Handle Redirection for Restricted Pages
-    if (!session && isRestrictedPage) {
-        console.log('Unauthorized access to restricted page. Redirecting...');
-        window.location.href = 'index.html?login_required=true';
-        return;
-    }
-
-    // Hide/Show Menu Items
-    const servicesLink = document.querySelector('a[href="services.html"]');
-    const offersLink = document.querySelector('a[href="offers.html"]');
-    const authOnlyCards = document.querySelectorAll('.auth-only-card');
-    const loggedOutOnly = document.querySelectorAll('.logged-out-only');
-    
-    if (!session) {
-        if (servicesLink && servicesLink.parentElement) servicesLink.parentElement.style.display = 'none';
-        if (offersLink && offersLink.parentElement) offersLink.parentElement.style.display = 'none';
-        if (authOnlyCards) authOnlyCards.forEach(card => card.style.display = 'none');
-        if (loggedOutOnly) loggedOutOnly.forEach(el => el.style.display = 'block');
-    } else {
-        if (servicesLink && servicesLink.parentElement) servicesLink.parentElement.style.display = 'block';
-        if (offersLink && offersLink.parentElement) offersLink.parentElement.style.display = 'block';
-        if (authOnlyCards) authOnlyCards.forEach(card => card.style.display = 'block');
-        if (loggedOutOnly) loggedOutOnly.forEach(el => el.style.display = 'none');
-    }
 
     // Handle Automatic Login Modal if redirected
     const urlParams = new URLSearchParams(window.location.search);

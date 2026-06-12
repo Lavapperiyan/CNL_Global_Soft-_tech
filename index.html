@@ -1,123 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Meta Tags -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="CNL Global Soft Tech (PVT) LTD - Delivering comprehensive IT solutions and software services across the globe. Endless Service commitment to excellence.">
-    <meta name="keywords"
-        content="software development, web development, mobile app, cloud solutions, IT support, server maintenance, digital marketing, SEO, e-commerce">
+    <meta name="description" content="CNL Global Soft Tech (PVT) LTD - Delivering comprehensive IT solutions and software services across the globe.">
+    <meta name="keywords" content="software development, web development, mobile app, cloud solutions, IT support, digital marketing, SEO">
     <meta name="author" content="CNL Global Soft Tech (PVT) LTD">
     <meta name="robots" content="index, follow">
     <meta property="og:title" content="CNL Global Soft Tech | Professional Software Solutions">
-    <meta property="og:description"
-        content="Delivering cutting-edge software solutions, cloud transformations, and IT services worldwide.">
+    <meta property="og:description" content="Delivering cutting-edge software solutions, cloud transformations, and IT services worldwide.">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#003d82">
+    <title>CNL Global Soft Tech (PVT) LTD | Software &amp; IT Solutions</title>
 
-    <title>CNL Global Soft Tech (PVT) LTD | Software & IT Solutions</title>
-
-    <!-- Font Loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;900&display=swap"
-        rel="stylesheet">
-
-    <!-- Icon Library -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- AOS Animation Library -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <!-- Custom Modern Tech Styles -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/background.css">
+    <link rel="stylesheet" href="assets/construction.css">
 
-    <!-- Supabase Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <!-- Theme Toggle Script -->
     <script src="assets/theme.js"></script>
     <script src="assets/contact-dynamic.js"></script>
+
+
 </head>
 
 <body>
-    <!-- Accessibility Skip Link -->
+    <!-- Canvas Background -->
+    <div class="ambient-glow-wrapper">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+    <div class="tech-bg-layer" aria-hidden="true"></div>
+    <span class="particle particle-1" aria-hidden="true"></span>
+    <span class="particle particle-2" aria-hidden="true"></span>
+    <span class="particle particle-3" aria-hidden="true"></span>
+    <span class="particle particle-4" aria-hidden="true"></span>
+    <span class="particle particle-5" aria-hidden="true"></span>
+
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Navigation Bar -->
+    <!-- Navbar -->
     <nav class="navbar" role="navigation" aria-label="Main navigation">
         <div class="container nav-wrapper">
             <div class="logo">
-                <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="CNL Global Soft Tech Logo">
+                <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="CNL Global Logo">
+                <span>CNL Global Soft Tech</span>
             </div>
             <ul class="nav-links" id="navLinks" role="menubar">
-                <li role="none"><a href="index.html" role="menuitem">Home</a></li>
+                <li role="none"><a href="index.html" class="active" role="menuitem">Home</a></li>
                 <li role="none"><a href="services.html" role="menuitem">Services</a></li>
+                <li role="none"><a href="portfolio.html" role="menuitem">Portfolio</a></li>
                 <li role="none"><a href="about.html" role="menuitem">About</a></li>
                 <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
-                <li role="none"><a href="offers.html" role="menuitem"
-                        style="color: var(--primary-cyan); font-weight: 600;">Offers <i class="fas fa-tags"></i></a>
-                </li>
-                <li class="lang-selector" role="none">
-                    <select id="languageSelect" class="lang-dropdown" aria-label="Language selection">
-                        <option value="en">English</option>
-                        <option value="ta">Tamil</option>
-                        <option value="si">Sinhala</option>
-                    </select>
-                </li>
-                <li role="none"><a href="#" onclick="openLoginModal(event)" class="btn btn-outline"
-                        style="padding: 0.5rem 1.2rem; font-size: 0.9rem;" role="menuitem">Client Login</a></li>
-                <li role="none"><a href="contact.html" class="btn btn-primary cta-btn-nav" role="menuitem">Get In
-                        Touch</a>
-                </li>
-                <li role="none" style="display: flex; align-items: center;">
-                    <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                </li>
+                <li role="none"><a href="offers.html" role="menuitem">Offers <i class="fas fa-tags" style="color: #00e5ff; font-size: 0.85rem; margin-left: 2px;"></i></a></li>
+                <li role="none"><a href="blog.html" role="menuitem">Blog</a></li>
+                <li role="none"><a href="#" onclick="openLoginModal(event)" class="btn btn-outline btn-capsule" style="padding: 0.55rem 1.6rem; font-size: 0.9rem;" role="menuitem">Client Login</a></li>
             </ul>
             <button class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header id="home" class="hero" role="banner">
-        <div class="hero-bg"></div>
-        <div class="container hero-content" id="main-content">
-            <div class="hero-badge" id="display_hero_badge">
-                <i class="fas fa-globe"></i> Welcome to Innovation
-            </div>
-            <h1 id="display_hero_title">CNL Global Soft Tech</h1>
-            <p id="display_hero_desc">Delivering comprehensive IT solutions and software services with a commitment to excellence</p>
-            <div class="hero-subtext" id="display_hero_subtext">
-                <i class="fas fa-infinity"></i> Endless Service
-            </div>
-            <div class="hero-btns">
-                <a href="services.html" class="btn btn-primary">Explore Services</a>
-                <a href="contact.html" class="btn btn-outline">Contact Us</a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="stat-number" id="display_stat1_num">13+</span>
-                    <span class="stat-label" id="display_stat1_label">Services Offered</span>
+    <!-- ══ HERO SECTION ══ -->
+    <header id="main-content" class="hero-section" role="banner">
+
+        <!-- Two-Column Row -->
+        <div class="hero-main-row">
+            <!-- Left: Text Content -->
+            <div class="hero-left-col" data-aos="fade-right">
+                <div class="hero-badge-tag">
+                    <i class="fas fa-globe"></i>
+                    <span id="display_hero_badge">Welcome to Innovation</span>
                 </div>
-                <div class="stat-item">
-                    <span class="stat-number" id="display_stat2_num">100%</span>
-                    <span class="stat-label" id="display_stat2_label">Commitment</span>
+                <h1 class="hero-h1" id="display_hero_title">CNL Global<br>Soft Tech</h1>
+                <p class="hero-desc-text" id="display_hero_desc">
+                    Empowering global enterprises with next-generation custom software engineering, advanced cloud integration, and intelligent IT consulting designed for seamless business acceleration.
+                </p>
+                <div class="hero-subtext-tag" id="display_hero_subtext">
+                    <i class="fas fa-infinity"></i> Endless Service
                 </div>
-                <div class="stat-item">
-                    <span class="stat-number" id="display_stat3_num">24/7</span>
-                    <span class="stat-label" id="display_stat3_label">Support</span>
+                <div class="hero-cta-row">
+                    <a href="services.html" class="btn-hero-primary btn-capsule" style="padding: 0.85rem 2.2rem; font-size: 0.95rem;">Explore Services</a>
+                    <a href="contact.html" class="btn-hero-outline btn-capsule" style="padding: 0.85rem 2.2rem; font-size: 0.95rem;">Contact Us</a>
+                </div>
+            </div>
+
+            <!-- Right: Hero Image (Cinematic Blended View) -->
+            <div class="hero-right-col" data-aos="fade-left">
+                <div class="hero-img-wrap">
+                    <div class="hero-image-glow-behind" style="position: absolute; top: 15%; right: 10%; width: 80%; height: 80%; background: radial-gradient(circle, rgba(0, 229, 255, 0.22) 0%, rgba(0, 156, 166, 0.05) 50%, transparent 70%); filter: blur(60px); z-index: 1; pointer-events: none; animation: orb-drift-b 18s ease-in-out infinite alternate;"></div>
+                    <video autoplay loop muted playsinline class="hero-main-img" style="position: relative; z-index: 3;">
+                        <source src="assets/hero_visual_new.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
                 </div>
             </div>
         </div>
+
+        <!-- Stats Strip -->
+        <div class="hero-stats-strip" data-aos="fade-up" data-aos-delay="200">
+            <div class="stats-glass-bar">
+                <!-- Stat 1 -->
+                <div class="stat-col">
+                    <div class="stat-icon-box"><i class="fas fa-layer-group"></i></div>
+                    <div class="stat-text">
+                        <span class="stat-big-num" id="display_stat1_num">13+</span>
+                        <span class="stat-name" id="display_stat1_label">Services Offered</span>
+                        <span class="stat-desc">A wide range of IT solutions tailored to your business needs.</span>
+                    </div>
+                </div>
+                <!-- Stat 2 -->
+                <div class="stat-col">
+                    <div class="stat-icon-box"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-text">
+                        <span class="stat-big-num" id="display_stat2_num">100%</span>
+                        <span class="stat-name" id="display_stat2_label">Commitment</span>
+                        <span class="stat-desc">We are dedicated to delivering quality and innovation.</span>
+                    </div>
+                </div>
+                <!-- Stat 3 -->
+                <div class="stat-col">
+                    <div class="stat-icon-box"><i class="fas fa-headset"></i></div>
+                    <div class="stat-text">
+                        <span class="stat-big-num" id="display_stat3_num">24/7</span>
+                        <span class="stat-name" id="display_stat3_label">Support</span>
+                        <span class="stat-desc">Round-the-clock support to keep your business running.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </header>
 
     <!-- Quick Explore Section -->
@@ -127,64 +146,267 @@
                 <h2>Quick <span class="highlight">Explore</span></h2>
                 <p>Navigate through our core offerings and company details</p>
             </div>
-
-            <div class="services-grid"
-                style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
-                <!-- About Card -->
-                <a href="about.html" class="service-card" data-aos="fade-up"
-                    style="text-decoration: none; text-align: center; padding: 2rem; border-top: 2px solid var(--primary-cyan);">
-                    <div class="service-icon" style="margin: 0 auto 1.5rem auto;">
-                        <i class="fas fa-building"></i>
-                    </div>
+            <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <a href="about.html" class="service-card" data-aos="fade-up" style="text-decoration:none;text-align:center;padding:2rem;border-top:2px solid var(--primary-cyan);">
+                    <div class="service-icon" style="margin:0 auto 1.5rem auto;"><i class="fas fa-building"></i></div>
                     <h3>About Us</h3>
-                    <p style="color: #a0aec0; font-size: 0.95rem; line-height: 1.6;">Discover our journey, vision, and
-                        commitment to delivering excellence.</p>
+                    <p style="color:#a0aec0;font-size:0.95rem;line-height:1.6;">Discover our journey, vision, and commitment to delivering excellence.</p>
                 </a>
-
-                <!-- Services Card -->
-                <a href="services.html" class="service-card auth-only-card" data-aos="fade-up" data-aos-delay="100"
-                    style="text-decoration: none; text-align: center; padding: 2rem; border-top: 2px solid var(--primary-cyan);">
-                    <div class="service-icon" style="margin: 0 auto 1.5rem auto;">
-                        <i class="fas fa-cogs"></i>
-                    </div>
+                <a href="services.html" class="service-card auth-only-card" data-aos="fade-up" data-aos-delay="100" style="text-decoration:none;text-align:center;padding:2rem;border-top:2px solid var(--primary-cyan);">
+                    <div class="service-icon" style="margin:0 auto 1.5rem auto;"><i class="fas fa-cogs"></i></div>
                     <h3>Our Services</h3>
-                    <p style="font-size: 0.95rem; line-height: 1.6;">Explore our 13 comprehensive IT
-                        solutions designed to transform your business.</p>
+                    <p style="font-size:0.95rem;line-height:1.6;">Explore our 13 comprehensive IT solutions designed to transform your business.</p>
                 </a>
-
-                <!-- Offers Card -->
-                <a href="offers.html" class="service-card auth-only-card" data-aos="fade-up" data-aos-delay="200"
-                    style="text-decoration: none; text-align: center; padding: 2rem; border-top: 2px solid var(--primary-cyan);">
-                    <div class="service-icon" style="margin: 0 auto 1.5rem auto;">
-                        <i class="fas fa-tags"></i>
-                    </div>
+                <a href="offers.html" class="service-card auth-only-card" data-aos="fade-up" data-aos-delay="200" style="text-decoration:none;text-align:center;padding:2rem;border-top:2px solid var(--primary-cyan);">
+                    <div class="service-icon" style="margin:0 auto 1.5rem auto;"><i class="fas fa-tags"></i></div>
                     <h3>Special Offers</h3>
-                    <p style="font-size: 0.95rem; line-height: 1.6;">View our exclusive tech bundles,
-                        startup discounts, and limited-time deals.</p>
+                    <p style="font-size:0.95rem;line-height:1.6;">View our exclusive tech bundles, startup discounts, and limited-time deals.</p>
                 </a>
-
-                <!-- Contact Card -->
-                <a href="contact.html" class="service-card" data-aos="fade-up" data-aos-delay="300"
-                    style="text-decoration: none; text-align: center; padding: 2rem; border-top: 2px solid var(--primary-cyan);">
-                    <div class="service-icon" style="margin: 0 auto 1.5rem auto;">
-                        <i class="fas fa-headset"></i>
-                    </div>
+                <a href="contact.html" class="service-card" data-aos="fade-up" data-aos-delay="300" style="text-decoration:none;text-align:center;padding:2rem;border-top:2px solid var(--primary-cyan);">
+                    <div class="service-icon" style="margin:0 auto 1.5rem auto;"><i class="fas fa-headset"></i></div>
                     <h3>Get In Touch</h3>
-                    <p style="font-size: 0.95rem; line-height: 1.6;">Connect with our expert technical
-                        support and sales team today.</p>
+                    <p style="font-size:0.95rem;line-height:1.6;">Connect with our expert technical support and sales team today.</p>
                 </a>
             </div>
+        </div>
+    </section>
 
-            <!-- Login Encouragement Notice -->
-            <div class="logged-out-only" data-aos="zoom-in" style="margin-top: 3rem; text-align: center; background: rgba(0, 243, 255, 0.05); padding: 2.5rem; border-radius: 20px; border: 1px dashed var(--primary-cyan);">
-                <i class="fas fa-unlock-alt" style="font-size: 2.5rem; color: var(--primary-cyan); margin-bottom: 1.2rem; display: block;"></i>
-                <h3 style="color: white; margin-bottom: 0.8rem; font-size: 1.5rem;">Unlock Premium Access!</h3>
-                <p style="max-width: 650px; margin: 0 auto 1.8rem auto; font-size: 1.05rem; line-height: 1.6;">
-                    To view our full range of <span style="font-weight: 600;">13+ IT Services</span> and claim <span style="color: var(--primary-cyan); font-weight: 600;">Exclusive Client Offers</span>, please sign in to your account.
-                </p>
-                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                    <button onclick="openLoginModal(event)" class="btn btn-primary" style="padding: 0.9rem 2.5rem;">Login Now</button>
-                    <a href="about.html" class="btn btn-outline" style="padding: 0.9rem 2.5rem;">Learn More About Us</a>
+    <!-- ══ GOOGLE REVIEWS SECTION ══ -->
+    <section class="section google-reviews-section" style="padding: 6rem 0; background: linear-gradient(180deg, transparent, rgba(0, 229, 255, 0.02) 50%, transparent 100%); position: relative;">
+        <!-- Top neon glowing separator -->
+        <div style="position: absolute; top: 0; left: 10%; width: 80%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.15), transparent);"></div>
+        
+        <div class="container">
+            <div class="section-title" data-aos="fade-down" style="margin-bottom: 4rem;">
+                <div class="google-badge-tag" style="display: inline-flex; align-items: center; gap: 8px; color: var(--primary-cyan) !important; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; background: rgba(0, 229, 255, 0.05); padding: 0.45rem 1.1rem; border-radius: 50px; border: 1px solid rgba(0, 229, 255, 0.15); margin-bottom: 1.5rem;">
+                    <i class="fab fa-google"></i> Google Reviews
+                </div>
+                <h2>Trusted By <span class="highlight">Global Clients</span></h2>
+                <p>See what our clients say about our bespoke software development and premium IT services</p>
+                <div class="rating-summary-hud" style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 1rem; color: #fff; font-size: 0.95rem;">
+                    <span style="font-weight: 800; color: var(--primary-cyan);">4.9 out of 5</span>
+                    <div style="color: #ffd700;">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span style="color: rgba(255,255,255,0.5);">based on 120+ verified business reviews</span>
+                </div>
+            </div>
+
+            <!-- Reviews Bento Grid -->
+            <div class="reviews-grid" id="display_reviews_grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+                
+                <!-- Review Card 1 -->
+                <div class="review-card-premium" data-aos="fade-up" style="background: rgba(3, 7, 18, 0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(0, 229, 255, 0.08); border-radius: 20px; padding: 2.2rem; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 35px rgba(0,0,0,0.3); min-height: 280px; position: relative;">
+                    <!-- Floating Google logo -->
+                    <div style="position: absolute; top: 20px; right: 20px; color: rgba(255,255,255,0.06); font-size: 3.5rem; pointer-events: none;"><i class="fab fa-google"></i></div>
+                    
+                    <div>
+                        <!-- Stars and Verification -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                            <div style="color: #ffd700; display: flex; gap: 4px;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-cyan); background: rgba(0, 229, 255, 0.06); padding: 0.25rem 0.65rem; border-radius: 30px; border: 1px solid rgba(0, 229, 255, 0.12); display: inline-flex; align-items: center; gap: 4px; font-weight: 600;"><i class="fas fa-check-circle"></i> Verified</span>
+                        </div>
+                        
+                        <!-- Review Text -->
+                        <p style="color: rgba(255,255,255,0.85); font-size: 0.96rem; line-height: 1.65; margin-bottom: 2rem; font-style: italic;">
+                            "CNL Global Soft Tech delivered an outstanding custom ERP software for our global logistics business. Their expertise in cloud integration and bespoke workflow automation saved us thousands of hours. Unmatched technical support!"
+                        </p>
+                    </div>
+
+                    <!-- Reviewer Info -->
+                    <div style="display: flex; align-items: center; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.2rem;">
+                        <div class="reviewer-avatar" style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--primary-cyan); display: flex; align-items: center; justify-content: center; background: rgba(0, 229, 255, 0.05); color: var(--primary-cyan); font-weight: 700; font-size: 1.1rem; box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);">
+                            AH
+                        </div>
+                        <div>
+                            <h4 style="color: #fff; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.15rem;">Alexander H.</h4>
+                            <p style="color: rgba(255,255,255,0.45); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;">CTO, LogiGlobe Solutions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="review-card-premium" data-aos="fade-up" data-aos-delay="100" style="background: rgba(3, 7, 18, 0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(0, 229, 255, 0.08); border-radius: 20px; padding: 2.2rem; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 35px rgba(0,0,0,0.3); min-height: 280px; position: relative;">
+                    <div style="position: absolute; top: 20px; right: 20px; color: rgba(255,255,255,0.06); font-size: 3.5rem; pointer-events: none;"><i class="fab fa-google"></i></div>
+                    
+                    <div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                            <div style="color: #ffd700; display: flex; gap: 4px;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-cyan); background: rgba(0, 229, 255, 0.06); padding: 0.25rem 0.65rem; border-radius: 30px; border: 1px solid rgba(0, 229, 255, 0.12); display: inline-flex; align-items: center; gap: 4px; font-weight: 600;"><i class="fas fa-check-circle"></i> Verified</span>
+                        </div>
+                        
+                        <p style="color: rgba(255,255,255,0.85); font-size: 0.96rem; line-height: 1.65; margin-bottom: 2rem; font-style: italic;">
+                            "The team at CNL Global engineered a highly secure, scalable mobile application for our fintech company. Their technical prowess, security audits, and flawless communication made the development cycle incredibly fast."
+                        </p>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.2rem;">
+                        <div class="reviewer-avatar" style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--primary-cyan); display: flex; align-items: center; justify-content: center; background: rgba(0, 229, 255, 0.05); color: var(--primary-cyan); font-weight: 700; font-size: 1.1rem; box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);">
+                            SK
+                        </div>
+                        <div>
+                            <h4 style="color: #fff; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.15rem;">Sophia K.</h4>
+                            <p style="color: rgba(255,255,255,0.45); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;">Product Director, FinVantage Group</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="review-card-premium" data-aos="fade-up" data-aos-delay="200" style="background: rgba(3, 7, 18, 0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(0, 229, 255, 0.08); border-radius: 20px; padding: 2.2rem; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 35px rgba(0,0,0,0.3); min-height: 280px; position: relative;">
+                    <div style="position: absolute; top: 20px; right: 20px; color: rgba(255,255,255,0.06); font-size: 3.5rem; pointer-events: none;"><i class="fab fa-google"></i></div>
+                    
+                    <div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                            <div style="color: #ffd700; display: flex; gap: 4px;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-cyan); background: rgba(0, 229, 255, 0.06); padding: 0.25rem 0.65rem; border-radius: 30px; border: 1px solid rgba(0, 229, 255, 0.12); display: inline-flex; align-items: center; gap: 4px; font-weight: 600;"><i class="fas fa-check-circle"></i> Verified</span>
+                        </div>
+                        
+                        <p style="color: rgba(255,255,255,0.85); font-size: 0.96rem; line-height: 1.65; margin-bottom: 2rem; font-style: italic;">
+                            "Outstanding bespoke Web3 application development. CNL Global Soft Tech was incredibly responsive, handling complex blockchain nodes, smart contracts, and high-performance UI components with extreme mastery."
+                        </p>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.2rem;">
+                        <div class="reviewer-avatar" style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--primary-cyan); display: flex; align-items: center; justify-content: center; background: rgba(0, 229, 255, 0.05); color: var(--primary-cyan); font-weight: 700; font-size: 1.1rem; box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);">
+                            MN
+                        </div>
+                        <div>
+                            <h4 style="color: #fff; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.15rem;">Marcus N.</h4>
+                            <p style="color: rgba(255,255,255,0.45); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;">Founder, CryptoVault Labs</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ FAQ SECTION ══ -->
+    <section class="section faq-section" style="padding: 6rem 0; background: linear-gradient(180deg, transparent, rgba(0, 229, 255, 0.01) 50%, transparent 100%); position: relative;">
+        <!-- Top neon glowing separator -->
+        <div style="position: absolute; top: 0; left: 10%; width: 80%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.15), transparent);"></div>
+        
+        <div class="container">
+            <div class="section-title" data-aos="fade-down" style="margin-bottom: 4rem; text-align: center;">
+                <div class="section-badge" style="background: rgba(0, 229, 255, 0.06); color: var(--primary-cyan); border: 1px solid rgba(0, 229, 255, 0.15); margin-bottom: 1.5rem; display: inline-block;">FAQ</div>
+                <h2>Common Customer <span class="highlight">Questions</span></h2>
+                <p>Learn more about our custom software development process, enterprise pricing, and 24/7 technical support.</p>
+            </div>
+            
+            <div class="faq-accordion-wrapper" id="display_faq_accordion" style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.2rem;">
+                
+                <!-- FAQ Item 1: Development Process -->
+                <div class="faq-item" data-aos="fade-up" style="background: rgba(3, 7, 18, 0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 16px; overflow: hidden;">
+                    <button class="faq-trigger" style="width: 100%; padding: 1.8rem 2.2rem; display: flex; align-items: center; justify-content: space-between; background: transparent; border: none; outline: none; cursor: pointer; text-align: left;">
+                        <span style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 15px;">
+                            <span style="color: var(--primary-cyan); font-weight: 700;">01 /</span> What is your custom software development process?
+                        </span>
+                        <span class="faq-icon" style="color: var(--primary-cyan); font-size: 1.1rem; transition: transform 0.3s ease;"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div class="faq-panel" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: rgba(0, 229, 255, 0.01);">
+                        <p style="padding: 0 2.2rem 1.8rem 2.2rem; color: rgba(255,255,255,0.7); font-size: 0.98rem; line-height: 1.7; margin: 0; border-top: 1px solid rgba(255,255,255,0.03);">
+                            We employ a comprehensive five-stage engineering cycle: strategic research & planning, rapid high-fidelity prototyping, scalable architecture design, rigorous automated unit/integration testing, and secure cloud deployment. Each phase is thoroughly documented and accessible through our real-time client tracking dashboard.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2: Pricing -->
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100" style="background: rgba(3, 7, 18, 0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 16px; overflow: hidden;">
+                    <button class="faq-trigger" style="width: 100%; padding: 1.8rem 2.2rem; display: flex; align-items: center; justify-content: space-between; background: transparent; border: none; outline: none; cursor: pointer; text-align: left;">
+                        <span style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 15px;">
+                            <span style="color: var(--primary-cyan); font-weight: 700;">02 /</span> What are your software engineering pricing structures?
+                        </span>
+                        <span class="faq-icon" style="color: var(--primary-cyan); font-size: 1.1rem; transition: transform 0.3s ease;"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div class="faq-panel" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: rgba(0, 229, 255, 0.01);">
+                        <p style="padding: 0 2.2rem 1.8rem 2.2rem; color: rgba(255,255,255,0.7); font-size: 0.98rem; line-height: 1.7; margin: 0; border-top: 1px solid rgba(255,255,255,0.03);">
+                            We offer highly flexible engagement models tailored entirely to your budget and project scope:
+                            <br><br>
+                            • <strong>Fixed-Price Contracts:</strong> Perfect for well-defined MVPs and project milestones with clear deliverables.
+                            <br>
+                            • <strong>Dedicated Developer Retainers:</strong> Ideal for agile, evolving products where dedicated full-stack developers collaborate directly with your team.
+                            <br><br>
+                            Connect with our team to schedule a custom scope assessment.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3: Support -->
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200" style="background: rgba(3, 7, 18, 0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 16px; overflow: hidden;">
+                    <button class="faq-trigger" style="width: 100%; padding: 1.8rem 2.2rem; display: flex; align-items: center; justify-content: space-between; background: transparent; border: none; outline: none; cursor: pointer; text-align: left;">
+                        <span style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 15px;">
+                            <span style="color: var(--primary-cyan); font-weight: 700;">03 /</span> What post-development support models do you provide?
+                        </span>
+                        <span class="faq-icon" style="color: var(--primary-cyan); font-size: 1.1rem; transition: transform 0.3s ease;"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div class="faq-panel" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: rgba(0, 229, 255, 0.01);">
+                        <p style="padding: 0 2.2rem 1.8rem 2.2rem; color: rgba(255,255,255,0.7); font-size: 0.98rem; line-height: 1.7; margin: 0; border-top: 1px solid rgba(255,255,255,0.03);">
+                            Our commitment to your business extends far beyond deployment. We offer comprehensive, round-the-clock maintenance service models:
+                            <br><br>
+                            • <strong>24/7 Critical Support:</strong> Dedicated hotlines and SLA agreements ensuring immediate bug resolution.
+                            <br>
+                            • <strong>Continuous Operations:</strong> Automatic system monitoring, real-time telemetry, database optimizations, and monthly security patches.
+                            <br>
+                            • <strong>Scaling & Iteration:</strong> Seamless framework version upgrades and continuous feature rollouts.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ CALL TO ACTION SECTION ══ -->
+    <section class="section cta-section" style="padding: 6rem 0; position: relative; overflow: hidden; background: transparent;">
+        <!-- Neon glowing orbs behind CTA -->
+        <div style="position: absolute; bottom: -10%; left: 30%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0, 229, 255, 0.08) 0%, transparent 70%); filter: blur(80px); pointer-events: none; z-index: 1;"></div>
+        <div style="position: absolute; top: -10%; right: 10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0, 156, 166, 0.05) 0%, transparent 70%); filter: blur(80px); pointer-events: none; z-index: 1;"></div>
+        
+        <div class="container" style="position: relative; z-index: 10;">
+            <div class="cta-glass-box" data-aos="zoom-in" style="background: rgba(3, 7, 18, 0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 229, 255, 0.12); border-radius: 28px; padding: 4.5rem 3rem; text-align: center; max-width: 1100px; margin: 0 auto; box-shadow: 0 25px 60px rgba(0,0,0,0.5); position: relative; overflow: hidden;">
+                <!-- Glowing border pulse -->
+                <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.4), transparent);"></div>
+                
+                <div style="max-width: 750px; margin: 0 auto;">
+                    <div class="section-badge" style="background: rgba(0, 229, 255, 0.06); color: var(--primary-cyan); border: 1px solid rgba(0, 229, 255, 0.15); margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-rocket"></i> Scale Your Operations
+                    </div>
+                    <h2 class="cta-h2" style="font-family: 'Outfit', sans-serif; font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -0.5px;">
+                        Ready to Transform <br><span class="highlight">Your Business?</span>
+                    </h2>
+                    <p style="color: rgba(255,255,255,0.75); font-size: 1.15rem; line-height: 1.7; margin-bottom: 3.2rem;">
+                        Partner with CNL Global Soft Tech to engineer secure, ultra-premium custom software systems, POS platforms, and automated cloud architectures built for international scale.
+                    </p>
+                    <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="contact.html" class="cta-btn-primary btn-capsule" style="padding: 1rem 2.6rem; font-size: 1.02rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 0 25px rgba(0, 229, 255, 0.25);">
+                            Contact Us <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#" onclick="openLoginModal(event)" class="cta-btn-outline btn-capsule" style="padding: 1rem 2.6rem; font-size: 1.02rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                            Free Consultation <i class="fas fa-comments"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -194,22 +416,18 @@
     <footer class="footer-advanced" role="contentinfo">
         <div class="container">
             <div class="footer-grid">
-                <!-- Column 1: Brand -->
                 <div class="footer-col brand-col">
                     <div class="footer-logo">
                         <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="Logo">
                         <span>CNL Global Soft Tech</span>
                     </div>
-                    <p>Innovating the future with technology. We provide premium IT solutions for businesses worldwide.
-                    </p>
+                    <p>Innovating the future with technology. We provide premium IT solutions for businesses worldwide.</p>
                     <div class="social-icons">
                         <a href="#" class="dynamic-fb" target="_blank"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="dynamic-ig" target="_blank"><i class="fab fa-instagram"></i></a>
                         <a href="#" class="dynamic-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
-
-                <!-- Column 2: Explore -->
                 <div class="footer-col">
                     <h4>EXPLORE</h4>
                     <ul>
@@ -217,11 +435,9 @@
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="services.html">Services</a></li>
                         <li><a href="contact.html">Contact</a></li>
-                        <li><a href="admin/login.html" style="color: var(--primary-cyan); font-weight: 500;"><i class="fas fa-user-shield"></i> Admin Portal</a></li>
+                        <li><a href="admin/login.html" style="color:var(--primary-cyan);font-weight:500;"><i class="fas fa-user-shield"></i> Admin Portal</a></li>
                     </ul>
                 </div>
-
-                <!-- Column 3: Services -->
                 <div class="footer-col">
                     <h4>OUR SERVICES</h4>
                     <ul>
@@ -231,8 +447,6 @@
                         <li><a href="#">UI/UX Design</a></li>
                     </ul>
                 </div>
-
-                <!-- Column 4: Contact -->
                 <div class="footer-col contact-info-col">
                     <h4>CONTACT US</h4>
                     <ul>
@@ -242,266 +456,234 @@
                     </ul>
                 </div>
             </div>
-
             <div class="footer-bottom">
-                <div class="copyright">
-                    <p>&copy; 2026 CNL Global Soft Tech. All rights reserved.</p>
-                </div>
+                <div class="copyright"><p>&copy; 2026 CNL Global Soft Tech. All rights reserved.</p></div>
                 <div class="legal-links">
                     <a href="#">Privacy Policy</a>
-                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Terms &amp; Conditions</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Button -->
+    <!-- Floating WhatsApp -->
     <a href="#" class="floating-whatsapp dynamic-wa" target="_blank" aria-label="Chat on WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
-
-
-    <!-- Customer Login Modal -->
+    <!-- Login Modal -->
     <div id="loginModal" class="modal">
         <div class="modal-content login-modal auth-card">
             <span class="close-modal dark-close" onclick="closeLoginModal()">&times;</span>
             <div class="login-container">
-                <!-- Logo -->
                 <div class="auth-logo">
                     <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="Logo">
                     <div class="auth-logo-text">CNL Global Soft Tech</div>
                 </div>
-
-                <!-- Toggle Tab -->
                 <div class="auth-tabs">
                     <div class="auth-tab active" id="tab-signin" onclick="toggleAuth('signin')">Sign In</div>
                     <div class="auth-tab" id="tab-signup" onclick="toggleAuth('signup')">Create Account</div>
                 </div>
-
-                <!-- Google Auth -->
                 <button class="btn-google">
-                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
-                    Continue with Google
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google"> Continue with Google
                 </button>
-
-                <!-- Divider -->
-                <div class="auth-divider">
-                    <span>or</span>
-                </div>
-
+                <div class="auth-divider"><span>or</span></div>
                 <form id="loginForm" class="tech-form light-form">
                     <div class="form-group icon-input">
                         <label for="loginEmail">EMAIL</label>
-                        <div class="input-wrapper">
-                            <i class="far fa-envelope"></i>
-                            <input type="email" id="loginEmail" placeholder="name@company.com" required>
-                        </div>
+                        <div class="input-wrapper"><i class="far fa-envelope"></i><input type="email" id="loginEmail" placeholder="name@company.com" required></div>
                     </div>
                     <div class="form-group icon-input">
                         <label for="loginPassword">PASSWORD</label>
-                        <div class="input-wrapper">
-                            <i class="fas fa-lock"></i>
-                            <input type="password" id="loginPassword" placeholder="••••••••" required>
-                        </div>
+                        <div class="input-wrapper"><i class="fas fa-lock"></i><input type="password" id="loginPassword" placeholder="••••••••" required></div>
                     </div>
                     <div class="form-options">
-                        <label class="remember-me">
-                            <input type="checkbox"> Remember me
-                        </label>
+                        <label class="remember-me"><input type="checkbox"> Remember me</label>
                         <a href="#" class="forgot-password">Forgot?</a>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-full auth-submit">
-                        Sign In <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
-                    </button>
+                    <button type="submit" class="btn btn-primary btn-full auth-submit">Sign In <i class="fas fa-arrow-right" style="margin-left:5px;"></i></button>
                 </form>
-
-                <form id="signupForm" class="tech-form light-form" style="display: none;">
+                <form id="signupForm" class="tech-form light-form" style="display:none;">
                     <div class="form-group icon-input">
                         <label for="signupName">FULL NAME</label>
-                        <div class="input-wrapper">
-                            <i class="far fa-user"></i>
-                            <input type="text" id="signupName" placeholder="John Doe" required>
-                        </div>
+                        <div class="input-wrapper"><i class="far fa-user"></i><input type="text" id="signupName" placeholder="John Doe" required></div>
                     </div>
                     <div class="form-group icon-input">
                         <label for="signupEmail">EMAIL</label>
-                        <div class="input-wrapper">
-                            <i class="far fa-envelope"></i>
-                            <input type="email" id="signupEmail" placeholder="name@company.com" required>
-                        </div>
+                        <div class="input-wrapper"><i class="far fa-envelope"></i><input type="email" id="signupEmail" placeholder="name@company.com" required></div>
                     </div>
                     <div class="form-group icon-input">
                         <label for="signupPassword">PASSWORD</label>
-                        <div class="input-wrapper">
-                            <i class="fas fa-lock"></i>
-                            <input type="password" id="signupPassword" placeholder="••••••••" required>
-                        </div>
+                        <div class="input-wrapper"><i class="fas fa-lock"></i><input type="password" id="signupPassword" placeholder="••••••••" required></div>
                     </div>
                     <div class="form-options">
-                        <label class="remember-me">
-                            <input type="checkbox" required> I agree to terms & policy
-                        </label>
+                        <label class="remember-me"><input type="checkbox" required> I agree to terms &amp; policy</label>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-full auth-submit">
-                        Create Account <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
-                    </button>
+                    <button type="submit" class="btn btn-primary btn-full auth-submit">Create Account <i class="fas fa-arrow-right" style="margin-left:5px;"></i></button>
                 </form>
-
-                <!-- Staff Login Link -->
-                <div class="auth-footer" style="margin-top: 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
-                    <p style="font-size: 0.85rem; color: #a0aec0;">Are you a team member? <a href="admin/login.html" style="color: var(--primary-cyan); text-decoration: none; font-weight: 600;">Staff Login</a></p>
+                <div class="auth-footer" style="margin-top:20px;text-align:center;border-top:1px solid rgba(255,255,255,0.1);padding-top:15px;">
+                    <p style="font-size:0.85rem;color:#a0aec0;">Are you a team member? <a href="admin/login.html" style="color:var(--primary-cyan);text-decoration:none;font-weight:600;">Staff Login</a></p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Scripts -->
+    <!-- ══ FAQ & CTA STYLING ══ -->
+    <style>
+        .faq-item {
+            border: 1px solid rgba(0, 229, 255, 0.08) !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            margin-bottom: 0 !important;
+        }
+        .faq-item:hover {
+            border-color: rgba(0, 229, 255, 0.25) !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 15px 35px rgba(0, 229, 255, 0.05) !important;
+        }
+        .faq-item.active {
+            border-color: rgba(0, 229, 255, 0.4) !important;
+            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.1) !important;
+            transform: translateY(-2px) !important;
+        }
+        .faq-trigger {
+            transition: background-color 0.3s ease !important;
+        }
+        .faq-trigger:hover {
+            background-color: rgba(255, 255, 255, 0.01) !important;
+        }
+        .faq-trigger:focus-visible {
+            outline: 2px solid var(--primary-cyan) !important;
+            outline-offset: -2px !important;
+        }
+        
+        /* CTA Section Button Hover Sheen and Scaling */
+        .cta-btn-primary {
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-teal)) !important;
+            color: #030712 !important;
+            border: none !important;
+            position: relative !important;
+            overflow: hidden !important;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease !important;
+            text-decoration: none !important;
+        }
+        .cta-btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s ease;
+        }
+        .cta-btn-primary:hover {
+            transform: scale(1.05) !important;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.4) !important;
+        }
+        .cta-btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .cta-btn-outline {
+            background: rgba(255, 255, 255, 0.03) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border: 1px solid rgba(0, 229, 255, 0.25) !important;
+            color: #fff !important;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease !important;
+            text-decoration: none !important;
+        }
+        .cta-btn-outline:hover {
+            transform: scale(1.05) !important;
+            background-color: rgba(0, 229, 255, 0.08) !important;
+            border-color: var(--primary-cyan) !important;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.15) !important;
+        }
+    </style>
+
     <script>
-        function openLoginModal(e) {
-            e.preventDefault();
-            document.getElementById('loginModal').style.display = 'block';
-        }
-
-        function closeLoginModal() {
-            document.getElementById('loginModal').style.display = 'none';
-        }
-
+        function openLoginModal(e) { e.preventDefault(); document.getElementById('loginModal').style.display = 'block'; }
+        function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
         function toggleAuth(type) {
-            const loginForm = document.getElementById('loginForm');
-            const signupForm = document.getElementById('signupForm');
-            const tabSignin = document.getElementById('tab-signin');
-            const tabSignup = document.getElementById('tab-signup');
-
-            if (type === 'signup') {
-                loginForm.style.display = 'none';
-                signupForm.style.display = 'block';
-                tabSignin.classList.remove('active');
-                tabSignup.classList.add('active');
-            } else {
-                loginForm.style.display = 'block';
-                signupForm.style.display = 'none';
-                tabSignin.classList.add('active');
-                tabSignup.classList.remove('active');
-            }
+            const lf = document.getElementById('loginForm'), sf = document.getElementById('signupForm');
+            const ti = document.getElementById('tab-signin'), tu = document.getElementById('tab-signup');
+            if (type === 'signup') { lf.style.display='none'; sf.style.display='block'; ti.classList.remove('active'); tu.classList.add('active'); }
+            else { lf.style.display='block'; sf.style.display='none'; ti.classList.add('active'); tu.classList.remove('active'); }
         }
-
-        window.addEventListener('click', function (event) {
-            const loginModal = document.getElementById('loginModal');
-            if (event.target === loginModal) {
-                loginModal.style.display = 'none';
-            }
-        });
-
-        // Mobile Menu Toggle
+        window.addEventListener('click', e => { const m = document.getElementById('loginModal'); if (e.target === m) m.style.display = 'none'; });
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
-
         if (mobileMenuBtn) {
-            mobileMenuBtn.addEventListener('click', function () {
-                navLinks.classList.toggle('active');
-                this.setAttribute('aria-expanded', navLinks.classList.contains('active'));
-            });
-
-            // Close menu when link is clicked
-            navLinks.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    navLinks.classList.remove('active');
-                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                });
-            });
+            mobileMenuBtn.addEventListener('click', function() { navLinks.classList.toggle('active'); this.setAttribute('aria-expanded', navLinks.classList.contains('active')); });
+            navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { navLinks.classList.remove('active'); mobileMenuBtn.setAttribute('aria-expanded','false'); }));
         }
-
-        // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+            anchor.addEventListener('click', function(e) {
                 const href = this.getAttribute('href');
-                if (href !== '#') {
-                    e.preventDefault();
-                    const target = document.querySelector(href);
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                }
+                if (href !== '#') { e.preventDefault(); const t = document.querySelector(href); if (t) t.scrollIntoView({ behavior:'smooth', block:'start' }); }
             });
         });
-
-        // Navbar background on scroll
-        window.addEventListener('scroll', function () {
+        window.addEventListener('scroll', function() {
             const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(10, 25, 41, 0.99)';
-                navbar.style.boxShadow = 'var(--shadow-sm)';
-            } else {
-                navbar.style.background = 'rgba(10, 25, 41, 0.97)';
-                navbar.style.boxShadow = 'none';
+            if (navbar) {
+                navbar.style.background = window.scrollY > 50 ? 'rgba(10,25,41,0.99)' : 'rgba(10,25,41,0.97)';
+                navbar.style.boxShadow = window.scrollY > 50 ? 'var(--shadow-sm)' : 'none';
             }
         });
 
-        // Skip link functionality
-        const skipLink = document.querySelector('.skip-link');
-        if (skipLink) {
-            skipLink.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                target.focus();
-                target.scrollIntoView({ behavior: 'smooth' });
+        // FAQ accordion logic
+        function initFAQAccordion() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const trigger = item.querySelector('.faq-trigger');
+                const panel = item.querySelector('.faq-panel');
+                const icon = item.querySelector('.faq-icon i');
+                
+                if (trigger && panel && icon) {
+                    trigger.addEventListener('click', () => {
+                        const isOpen = item.classList.contains('active');
+                        
+                        // Close all other items first
+                        faqItems.forEach(otherItem => {
+                            if (otherItem !== item && otherItem.classList.contains('active')) {
+                                otherItem.classList.remove('active');
+                                otherItem.querySelector('.faq-panel').style.maxHeight = '0';
+                                otherItem.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+                            }
+                        });
+                        
+                        if (isOpen) {
+                            item.classList.remove('active');
+                            panel.style.maxHeight = '0';
+                            icon.parentElement.style.transform = 'rotate(0deg)';
+                        } else {
+                            item.classList.add('active');
+                            panel.style.maxHeight = panel.scrollHeight + 'px';
+                            icon.parentElement.style.transform = 'rotate(135deg)';
+                        }
+                    });
+                }
             });
         }
 
-        // Language selector (placeholder)
-        document.getElementById('languageSelect').addEventListener('change', function (e) {
-            console.log('Language changed to:', e.target.value);
-            // Implement language switching logic here
-        });
-
-        // Add animation on scroll classes dynamically to service cards
-        document.querySelectorAll('.service-card').forEach((card, index) => {
-            card.setAttribute('data-aos', 'fade-up');
-            card.setAttribute('data-aos-delay', (index % 3) * 100);
-        });
-
-        document.querySelectorAll('.section-title').forEach(title => {
-            title.setAttribute('data-aos', 'fade-down');
-        });
-
-        document.querySelectorAll('.contact-item').forEach((item, index) => {
-            item.setAttribute('data-aos', 'fade-up');
-            item.setAttribute('data-aos-delay', index * 100);
-        });
+        const langSelect = document.getElementById('languageSelect');
+        if (langSelect) {
+            langSelect.addEventListener('change', e => console.log('Language:', e.target.value));
+        }
     </script>
 
-    <!-- Auth Logic -->
     <script src="assets/auth.js"></script>
-
-    <!-- AOS JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out',
-            once: true,
-            offset: 50
-        });
-    </script>
-    <!-- Home Page Dynamic Logic -->
+    <script>AOS.init({ duration: 800, easing: 'ease-in-out', once: true, offset: 50 });</script>
+
     <script>
         async function fetchHomeContent() {
-            // Re-using Supabase init if not defined globally
             const supabaseUrl = 'https://caiambiptiuuxtdyacmx.supabase.co';
             const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhaWFtYmlwdGl1dXh0ZHlhY214Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU2NjAwMzYsImV4cCI6MjA5MTIzNjAzNn0.V60E1xXqvICAFS8RKP_2DFLWm2SVcZ9WcxmdE1QTDS4';
             const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
-
-            // Increment Views (Analytics)
-            try {
-                await _supabase.rpc('increment_views', { row_id: 'main_site' });
-            } catch (err) {
-                console.error('Analytics error:', err);
-            }
-
+            
+            try { await _supabase.rpc('increment_views', { row_id: 'main_site' }); } catch(e) {}
+            
+            // 1. Fetch Home Content (Hero, Stats, etc.)
             try {
                 const { data, error } = await _supabase
                     .from('home_content')
@@ -509,32 +691,223 @@
                     .eq('id', 1)
                     .single();
 
-                if (error) throw error;
-
-                if (data) {
-                    const badge = document.getElementById('display_hero_badge');
-                    const title = document.getElementById('display_hero_title');
-                    const desc = document.getElementById('display_hero_desc');
-                    const subtext = document.getElementById('display_hero_subtext');
-                    
-                    if (badge) badge.innerHTML = `<i class="fas fa-globe"></i> ${data.hero_badge}`;
-                    if (title) title.textContent = data.hero_title;
-                    if (desc) desc.textContent = data.hero_desc;
-                    if (subtext) subtext.innerHTML = `<i class="fas fa-infinity"></i> ${data.hero_subtext}`;
-                    
-                    if (document.getElementById('display_stat1_num')) document.getElementById('display_stat1_num').textContent = data.stat1_num;
-                    if (document.getElementById('display_stat1_label')) document.getElementById('display_stat1_label').textContent = data.stat1_label;
-                    if (document.getElementById('display_stat2_num')) document.getElementById('display_stat2_num').textContent = data.stat2_num;
-                    if (document.getElementById('display_stat2_label')) document.getElementById('display_stat2_label').textContent = data.stat2_label;
-                    if (document.getElementById('display_stat3_num')) document.getElementById('display_stat3_num').textContent = data.stat3_num;
-                    if (document.getElementById('display_stat3_label')) document.getElementById('display_stat3_label').textContent = data.stat3_label;
+                if (!error && data) {
+                    if (data.hero_badge) document.getElementById('display_hero_badge').textContent = data.hero_badge;
+                    if (data.hero_title) document.getElementById('display_hero_title').innerHTML = data.hero_title.replace(/\n/g, '<br>');
+                    if (data.hero_desc) document.getElementById('display_hero_desc').textContent = data.hero_desc;
+                    if (data.hero_subtext) {
+                        document.getElementById('display_hero_subtext').innerHTML = `<i class="fas fa-infinity"></i> ${data.hero_subtext}`;
+                    }
+                    if (data.stat1_num) document.getElementById('display_stat1_num').textContent = data.stat1_num;
+                    if (data.stat1_label) document.getElementById('display_stat1_label').textContent = data.stat1_label;
+                    if (data.stat2_num) document.getElementById('display_stat2_num').textContent = data.stat2_num;
+                    if (data.stat2_label) document.getElementById('display_stat2_label').textContent = data.stat2_label;
+                    if (data.stat3_num) document.getElementById('display_stat3_num').textContent = data.stat3_num;
+                    if (data.stat3_label) document.getElementById('display_stat3_label').textContent = data.stat3_label;
                 }
-            } catch (err) {
-                console.error('Home content fetch error:', err);
+            } catch(e) {
+                console.error("Error loading dynamic home content:", e);
             }
+
+            // 2. Fetch and render Customer Reviews
+            try {
+                let reviews = [];
+                try {
+                    const { data, error } = await _supabase
+                        .from('client_reviews')
+                        .select('*')
+                        .order('created_at', { ascending: false });
+                    if (!error && data && data.length > 0) {
+                        reviews = data;
+                    }
+                } catch(err) {
+                    console.warn("Supabase client_reviews fetch failed, falling back.");
+                }
+
+                if (reviews.length === 0) {
+                    const stored = localStorage.getItem('cnl_reviews');
+                    if (stored) {
+                        reviews = JSON.parse(stored);
+                    } else {
+                        reviews = [
+                            {
+                                id: "r1",
+                                client_name: "Alexander H.",
+                                company: "CTO, LogiGlobe Solutions",
+                                rating: 5,
+                                review_text: "CNL Global Soft Tech delivered an outstanding custom ERP software for our global logistics business. Their expertise in cloud integration and bespoke workflow automation saved us thousands of hours. Unmatched technical support!"
+                            },
+                            {
+                                id: "r2",
+                                client_name: "Sophia K.",
+                                company: "Product Director, FinVantage Group",
+                                rating: 5,
+                                review_text: "The team at CNL Global engineered a highly secure, scalable mobile application for our fintech company. Their technical prowess, security audits, and flawless communication made the development cycle incredibly fast."
+                            },
+                            {
+                                id: "r3",
+                                client_name: "Marcus N.",
+                                company: "Founder, CryptoVault Labs",
+                                rating: 5,
+                                review_text: "Outstanding bespoke Web3 application development. CNL Global Soft Tech was incredibly responsive, handling complex blockchain nodes, smart contracts, and high-performance UI components with extreme mastery."
+                            }
+                        ];
+                        localStorage.setItem('cnl_reviews', JSON.stringify(reviews));
+                    }
+                }
+
+                const reviewsGrid = document.getElementById('display_reviews_grid');
+                if (reviewsGrid) {
+                    reviewsGrid.innerHTML = '';
+                    reviews.forEach((r, idx) => {
+                        const initials = r.client_name ? r.client_name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'C';
+                        let stars = '';
+                        const rating = r.rating || 5;
+                        for (let s = 0; s < rating; s++) stars += '<i class="fas fa-star"></i>';
+                        
+                        const delay = idx * 100;
+                        const reviewCard = document.createElement('div');
+                        reviewCard.className = 'review-card-premium';
+                        reviewCard.setAttribute('data-aos', 'fade-up');
+                        reviewCard.setAttribute('data-aos-delay', delay);
+                        reviewCard.style.cssText = `
+                            background: rgba(3, 7, 18, 0.4); 
+                            backdrop-filter: blur(16px); 
+                            -webkit-backdrop-filter: blur(16px); 
+                            border: 1px solid rgba(0, 229, 255, 0.08); 
+                            border-radius: 20px; 
+                            padding: 2.2rem; 
+                            display: flex; 
+                            flex-direction: column; 
+                            justify-content: space-between; 
+                            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+                            box-shadow: 0 15px 35px rgba(0,0,0,0.3); 
+                            min-height: 280px; 
+                            position: relative;
+                        `;
+                        
+                        reviewCard.innerHTML = `
+                            <div style="position: absolute; top: 20px; right: 20px; color: rgba(255,255,255,0.06); font-size: 3.5rem; pointer-events: none;"><i class="fab fa-google"></i></div>
+                            <div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                                    <div style="color: #ffd700; display: flex; gap: 4px;">
+                                        ${stars}
+                                    </div>
+                                    <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-cyan); background: rgba(0, 229, 255, 0.06); padding: 0.25rem 0.65rem; border-radius: 30px; border: 1px solid rgba(0, 229, 255, 0.12); display: inline-flex; align-items: center; gap: 4px; font-weight: 600;"><i class="fas fa-check-circle"></i> Verified</span>
+                                </div>
+                                <p style="color: rgba(255,255,255,0.85); font-size: 0.96rem; line-height: 1.65; margin-bottom: 2rem; font-style: italic;">
+                                    "${r.review_text}"
+                                </p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.2rem;">
+                                <div class="reviewer-avatar" style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--primary-cyan); display: flex; align-items: center; justify-content: center; background: rgba(0, 229, 255, 0.05); color: var(--primary-cyan); font-weight: 700; font-size: 1.1rem; box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);">
+                                    ${initials}
+                                </div>
+                                <div>
+                                    <h4 style="color: #fff; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.15rem;">${r.client_name}</h4>
+                                    <p style="color: rgba(255,255,255,0.45); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px;">${r.company}</p>
+                                </div>
+                            </div>
+                        `;
+                        reviewsGrid.appendChild(reviewCard);
+                    });
+                }
+            } catch(e) {
+                console.error("Error loading dynamic reviews:", e);
+            }
+
+            // 3. Fetch and render FAQs
+            try {
+                let faqs = [];
+                try {
+                    const { data, error } = await _supabase
+                        .from('faq_content')
+                        .select('*');
+                    if (!error && data && data.length > 0) {
+                        faqs = data;
+                    }
+                } catch(err) {
+                    console.warn("Supabase faq_content fetch failed, falling back.");
+                }
+
+                if (faqs.length === 0) {
+                    const stored = localStorage.getItem('cnl_faqs');
+                    if (stored) {
+                        faqs = JSON.parse(stored);
+                    } else {
+                        faqs = [
+                            {
+                                id: "f1",
+                                question: "What is your custom software development process?",
+                                answer: "We employ a comprehensive five-stage engineering cycle: strategic research & planning, rapid high-fidelity prototyping, scalable architecture design, rigorous automated unit/integration testing, and secure cloud deployment. Each phase is thoroughly documented and accessible through our real-time client tracking dashboard."
+                            },
+                            {
+                                id: "f2",
+                                question: "What are your software engineering pricing structures?",
+                                answer: "We offer highly flexible engagement models tailored entirely to your budget and project scope: \n\n• Fixed-Price Contracts: Perfect for well-defined MVPs and project milestones with clear deliverables.\n• Dedicated Developer Retainers: Ideal for agile, evolving products where dedicated full-stack developers collaborate directly with your team.\n\nConnect with our team to schedule a custom scope assessment."
+                            },
+                            {
+                                id: "f3",
+                                question: "What post-development support models do you provide?",
+                                answer: "Our commitment to your business extends far beyond deployment. We offer comprehensive, round-the-clock maintenance service models:\n\n• 24/7 Critical Support: Dedicated hotlines and SLA agreements ensuring immediate bug resolution.\n• Continuous Operations: Automatic system monitoring, real-time telemetry, database optimizations, and monthly security patches.\n• Scaling & Iteration: Seamless framework version upgrades and continuous feature rollouts."
+                            }
+                        ];
+                        localStorage.setItem('cnl_faqs', JSON.stringify(faqs));
+                    }
+                }
+
+                const faqAccordion = document.getElementById('display_faq_accordion');
+                if (faqAccordion) {
+                    faqAccordion.innerHTML = '';
+                    faqs.forEach((f, idx) => {
+                        const numStr = String(idx + 1).padStart(2, '0');
+                        const formattedAnswer = f.answer.replace(/\n/g, '<br>');
+                        const delay = idx * 100;
+                        
+                        const faqItem = document.createElement('div');
+                        faqItem.className = 'faq-item';
+                        faqItem.setAttribute('data-aos', 'fade-up');
+                        faqItem.setAttribute('data-aos-delay', delay);
+                        faqItem.style.cssText = `
+                            background: rgba(3, 7, 18, 0.4); 
+                            backdrop-filter: blur(16px); 
+                            -webkit-backdrop-filter: blur(16px); 
+                            border-radius: 16px; 
+                            overflow: hidden;
+                        `;
+                        
+                        faqItem.innerHTML = `
+                            <button class="faq-trigger" style="width: 100%; padding: 1.8rem 2.2rem; display: flex; align-items: center; justify-content: space-between; background: transparent; border: none; outline: none; cursor: pointer; text-align: left;">
+                                <span style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 15px;">
+                                    <span style="color: var(--primary-cyan); font-weight: 700;">${numStr} /</span> ${f.question}
+                                </span>
+                                <span class="faq-icon" style="color: var(--primary-cyan); font-size: 1.1rem; transition: transform 0.3s ease;"><i class="fas fa-plus"></i></span>
+                            </button>
+                            <div class="faq-panel" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: rgba(0, 229, 255, 0.01);">
+                                <p style="padding: 0 2.2rem 1.8rem 2.2rem; color: rgba(255,255,255,0.7); font-size: 0.98rem; line-height: 1.7; margin: 0; border-top: 1px solid rgba(255,255,255,0.03);">
+                                    ${formattedAnswer}
+                                </p>
+                            </div>
+                        `;
+                        faqAccordion.appendChild(faqItem);
+                    });
+                }
+                
+                // Initialize FAQ Accordion listeners
+                initFAQAccordion();
+                
+            } catch(e) {
+                console.error("Error loading dynamic FAQs:", e);
+            }
+            
+            // Refresh AOS so animations trigger correctly on dynamic elements
+            try {
+                if (window.AOS) {
+                    AOS.refresh();
+                }
+            } catch(e) {}
         }
         document.addEventListener('DOMContentLoaded', fetchHomeContent);
     </script>
 </body>
-
 </html>

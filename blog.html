@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="CNL Global Soft Tech Blog - Insights on custom software engineering, automated cloud systems, and cutting-edge digital transformations.">
+    <meta name="keywords"
+        content="software blog, cloud computing, custom POS, UI/UX design, enterprise IT, digital transformation insights">
+    <meta name="author" content="CNL Global Soft Tech (PVT) LTD">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="CNL Tech Insights | Company Blog">
+    <meta property="og:description"
+        content="Read deep-dives on custom enterprise architectures, automated cloud engineering, and user-centric design workflows.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#003d82">
+
+    <title>CNL Tech Insights | CNL Global Soft Tech</title>
+
+    <!-- Font Loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Modern Tech Styles -->
+    <link rel="stylesheet" href="style.css?v=2.5">
+    <link rel="stylesheet" href="assets/background.css">
+
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Theme Toggle Script -->
+    <script src="assets/theme.js"></script>
+    <script src="assets/contact-dynamic.js"></script>
+</head>
+
+<body>
+    <!-- Ambient Glowing Mesh Background -->
+    <div class="ambient-glow-wrapper">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="CNL Global Soft Tech Logo">
+                <span>CNL Global Soft Tech</span>
+            </div>
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li role="none"><a href="index.html" role="menuitem">Home</a></li>
+                <li role="none"><a href="services.html" role="menuitem">Services</a></li>
+                <li role="none"><a href="portfolio.html" role="menuitem">Portfolio</a></li>
+                <li role="none"><a href="about.html" role="menuitem">About</a></li>
+                <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+                <li role="none"><a href="offers.html" role="menuitem" style="color: var(--primary-cyan); font-weight: 600;">Offers <i class="fas fa-tags"></i></a></li>
+                <li role="none"><a href="blog.html" role="menuitem" class="active">Blog</a></li>
+                <li role="none"><a href="#" onclick="openLoginModal(event)" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;" role="menuitem">Client Login</a></li>
+            </ul>
+            <button class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div style="height: 80px;"></div>
+
+    <!-- Blog Hero Section -->
+    <style>
+        .blog-hero-title {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: clamp(2.5rem, 5vw, 4.2rem) !important;
+            font-weight: 900 !important;
+            line-height: 1.15 !important;
+            margin-bottom: 1.5rem !important;
+            letter-spacing: -1px !important;
+            background: linear-gradient(135deg, #ffffff, var(--primary-cyan)) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+        }
+        @media (max-width: 992px) {
+            .blog-hero-grid {
+                grid-template-columns: 1fr !important;
+                gap: 3rem !important;
+            }
+            .blog-hero-left {
+                text-align: center !important;
+                align-items: center !important;
+            }
+        }
+    </style>
+    <section class="blog-hero hero" id="main-content" data-aos="fade-down" style="min-height: auto; padding: 7rem 0 4rem 0; overflow: hidden; background: transparent; position: relative;">
+        <div class="hero-bg">
+            <div class="hero-shapes">
+                <div class="hero-shape hero-shape-1"></div>
+                <div class="hero-shape hero-shape-2"></div>
+                <div class="hero-shape hero-shape-3"></div>
+            </div>
+        </div>
+        <div class="container" style="position: relative; z-index: 10; width: 100%;">
+            <div class="blog-hero-grid" style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 4rem; align-items: center;">
+                <!-- Left Column: Content -->
+                <div class="blog-hero-left" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+                    <div class="section-badge" style="margin-bottom: 1.5rem;">Company Insights & Tech Trends</div>
+                    <h1 class="blog-hero-title">Insights on <br><span class="highlight">Future Technology</span></h1>
+                    <p class="blog-hero-subtitle text-muted" style="max-width: 600px; margin-bottom: 2.2rem; font-size: 1.15rem; line-height: 1.6;">Read our deep-dives on custom enterprise architectures, automated cloud engineering, security compliance, and user-centric design workflows.</p>
+                </div>
+                <!-- Right Column: Visual Telemetry System cover image -->
+                <div class="blog-hero-right" style="display: flex; justify-content: center; position: relative;">
+                    <div class="hero-visual-image-wrapper">
+                         <div class="hero-image-glow-behind"></div>
+                         <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Tech Architecture Blog Cover" class="hero-visual-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Posts Grid Section -->
+    <section class="section" style="padding: 2rem 0 6rem 0;">
+        <div class="container">
+            <div class="blog-grid">
+                
+                <!-- Blog Item 1 -->
+                <article class="blog-card-premium" data-aos="fade-up">
+                    <div class="blog-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Cloud infrastructure" class="blog-card-img">
+                    </div>
+                    <div class="blog-card-body">
+                        <span class="blog-card-tag">Cloud Engineering</span>
+                        <h3 class="blog-card-title">Architecting High-Performance Cloud Fleet Infrastructure</h3>
+                        <p class="blog-card-text">How our teams designed a Kubernetes-driven auto-scaling container network that handles 100k+ concurrent requests under 40ms, achieving peak efficiency with 30% cost savings.</p>
+                        <div class="blog-card-footer">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Marcus Sterling" class="blog-author-img">
+                            <span class="blog-author-name">Marcus Sterling</span>
+                            <time class="blog-date" datetime="2026-05-18">May 18, 2026</time>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Item 2 -->
+                <article class="blog-card-premium" data-aos="fade-up" data-aos-delay="100">
+                    <div class="blog-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="POS System" class="blog-card-img">
+                    </div>
+                    <div class="blog-card-body">
+                        <span class="blog-card-tag">Retail Software</span>
+                        <h3 class="blog-card-title">The Anatomy of a Premium Custom POS Engine with Cloud Sync</h3>
+                        <p class="blog-card-text">Under the hood of our custom POS software built to maintain offline transaction buffers and execute real-time synchronization with global multi-branch databases.</p>
+                        <div class="blog-card-footer">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150" alt="Lavapperiyan" class="blog-author-img">
+                            <span class="blog-author-name">Lavapperiyan</span>
+                            <time class="blog-date" datetime="2026-05-10">May 10, 2026</time>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Blog Item 3 -->
+                <article class="blog-card-premium" data-aos="fade-up" data-aos-delay="200">
+                    <div class="blog-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80" alt="UIUX Workspace" class="blog-card-img">
+                    </div>
+                    <div class="blog-card-body">
+                        <span class="blog-card-tag">Design Engineering</span>
+                        <h3 class="blog-card-title">Designing Friction-Free Enterprise UI/UX Design Systems</h3>
+                        <p class="blog-card-text">Explore our comprehensive visual component system blueprint designed to establish absolute engineering trust, visual consistency, and skyrocket retail conversions.</p>
+                        <div class="blog-card-footer">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150" alt="Sarah Al-Mansoor" class="blog-author-img">
+                            <span class="blog-author-name">Sarah Al-Mansoor</span>
+                            <time class="blog-date" datetime="2026-04-26">Apr 26, 2026</time>
+                        </div>
+                    </div>
+                </article>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-advanced" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand -->
+                <div class="footer-col brand-col">
+                    <div class="footer-logo">
+                        <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="Logo">
+                        <span>CNL Global Soft Tech</span>
+                    </div>
+                    <p>Innovating the future with technology. We provide premium IT solutions for businesses worldwide.</p>
+                    <div class="social-icons">
+                        <a href="#" class="dynamic-fb" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="dynamic-ig" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="dynamic-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Explore -->
+                <div class="footer-col">
+                    <h4>EXPLORE</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html" style="color: var(--primary-cyan); font-weight: 500;">Blog & Insights</a></li>
+                        <li><a href="admin/login.html" style="color: var(--primary-cyan); font-weight: 500;"><i class="fas fa-user-shield"></i> Admin Portal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Services -->
+                <div class="footer-col">
+                    <h4>OUR SERVICES</h4>
+                    <ul>
+                        <li><a href="#">Software Development</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Mobile App Development</a></li>
+                        <li><a href="#">UI/UX Design</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact -->
+                <div class="footer-col contact-info-col">
+                    <h4>CONTACT US</h4>
+                    <ul>
+                        <li><i class="far fa-envelope"></i> <span class="dynamic-email">cnlglobalsofttech@gmail.com</span></li>
+                        <li><i class="fas fa-phone-alt"></i> <span class="dynamic-phone-primary">+94 701 505 427</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span class="dynamic-location">Sri Lanka.</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2026 CNL Global Soft Tech. All rights reserved.</p>
+                </div>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="#" class="floating-whatsapp dynamic-wa" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Customer Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content login-modal auth-card">
+            <span class="close-modal dark-close" onclick="closeLoginModal()">&times;</span>
+            <div class="login-container">
+                <!-- Logo -->
+                <div class="auth-logo">
+                    <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="Logo">
+                    <div class="auth-logo-text">CNL Global Soft Tech</div>
+                </div>
+                
+                <!-- Toggle Tab -->
+                <div class="auth-tabs">
+                    <div class="auth-tab active" id="tab-signin" onclick="toggleAuth('signin')">Sign In</div>
+                    <div class="auth-tab" id="tab-signup" onclick="toggleAuth('signup')">Create Account</div>
+                </div>
+
+                <!-- Google Auth -->
+                <button class="btn-google">
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
+                    Continue with Google
+                </button>
+
+                <!-- Divider -->
+                <div class="auth-divider">
+                    <span>or</span>
+                </div>
+
+                <form id="loginForm" class="tech-form light-form">
+                    <div class="form-group icon-input">
+                        <label for="loginEmail">EMAIL</label>
+                        <div class="input-wrapper">
+                            <i class="far fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="name@company.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group icon-input">
+                        <label for="loginPassword">PASSWORD</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full auth-submit">
+                        Sign In <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+                    </button>
+                </form>
+
+                <form id="signupForm" class="tech-form light-form" style="display: none;">
+                    <div class="form-group icon-input">
+                        <label for="signupName">FULL NAME</label>
+                        <div class="input-wrapper">
+                            <i class="far fa-user"></i>
+                            <input type="text" id="signupName" placeholder="John Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group icon-input">
+                        <label for="signupEmail">EMAIL</label>
+                        <div class="input-wrapper">
+                            <i class="far fa-envelope"></i>
+                            <input type="email" id="signupEmail" placeholder="name@company.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group icon-input">
+                        <label for="signupPassword">PASSWORD</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signupPassword" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" required> I agree to terms & policy
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full auth-submit">
+                        Create Account <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+                    </button>
+                </form>
+
+                <!-- Staff Login Link -->
+                <div class="auth-footer" style="margin-top: 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                    <p style="font-size: 0.85rem; color: #a0aec0;">Are you a team member? <a href="admin/login.html" style="color: var(--primary-cyan); text-decoration: none; font-weight: 600;">Staff Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        function openLoginModal(e) {
+            e.preventDefault();
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function toggleAuth(type) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabSignin = document.getElementById('tab-signin');
+            const tabSignup = document.getElementById('tab-signup');
+            
+            if (type === 'signup') {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                tabSignin.classList.remove('active');
+                tabSignup.classList.add('active');
+            } else {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                tabSignin.classList.add('active');
+                tabSignup.classList.remove('active');
+            }
+        }
+
+        window.addEventListener('click', function (event) {
+            const loginModal = document.getElementById('loginModal');
+            if (event.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function () {
+                navLinks.classList.toggle('active');
+                this.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+            });
+
+            // Close menu when link is clicked
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Navbar backdrop transition
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(3, 7, 18, 0.95)';
+                    navbar.style.padding = '0.75rem 0';
+                    navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+                } else {
+                    navbar.style.background = 'rgba(3, 7, 18, 0.7)';
+                    navbar.style.padding = '1rem 0';
+                    navbar.style.boxShadow = 'none';
+                }
+            }
+        });
+
+        // Skip link functionality
+        const skipLink = document.querySelector('.skip-link');
+        if (skipLink) {
+            skipLink.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.focus();
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // Language selector
+        const langSelect = document.getElementById('languageSelect');
+        if (langSelect) {
+            langSelect.addEventListener('change', function (e) {
+                console.log('Language changed to:', e.target.value);
+            });
+        }
+    </script>
+
+    <!-- Auth Logic -->
+    <script src="assets/auth.js"></script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 50
+        });
+    </script>
+</body>
+
+</html>

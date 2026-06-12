@@ -6,102 +6,345 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Service Details | CNL Global Soft Tech</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/background.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Theme Toggle Script -->
+    <script src="assets/theme.js"></script>
+    <script src="assets/contact-dynamic.js"></script>
 </head>
 
 <body class="dark-theme">
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="CNL Global Logo" style="height: 45px;">
-            </a>
-            <div class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="services.html" class="active">Services</a>
-                <a href="offers.html">Offers</a>
-                <a href="contact.html">Contact</a>
+    <!-- Ambient Glowing Mesh Background (Admin Login Style) -->
+    <div class="ambient-glow-wrapper">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <img src="assets/CNL_Global_Soft_Tech_logo.png" alt="CNL Global Soft Tech Logo">
+                <span>CNL Global Soft Tech</span>
             </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li role="none"><a href="index.html" role="menuitem">Home</a></li>
+                <li role="none"><a href="services.html" role="menuitem" class="active">Services</a></li>
+                <li role="none"><a href="portfolio.html" role="menuitem">Portfolio</a></li>
+                <li role="none"><a href="about.html" role="menuitem">About</a></li>
+                <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+                <li role="none"><a href="offers.html" role="menuitem" style="color: var(--primary-cyan); font-weight: 600;">Offers <i class="fas fa-tags"></i></a></li>
+                <li role="none"><a href="blog.html" role="menuitem">Blog</a></li>
+                <li role="none"><a href="#" onclick="openLoginModal(event)" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;" role="menuitem">Client Login</a></li>
+            </ul>
+            <button class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="service-detail-hero">
-        <div class="container">
-            <div id="mainIncomeBadge" class="main-income-badge" style="display: none; justify-content: center; margin-bottom: 20px;">
-                <i class="fas fa-fire"></i> Best Selling Service
-            </div>
-            <div class="hero-content-wrapper" data-aos="fade-up">
-                <div class="service-icon-large" id="serviceIcon">
-                    <i class="fas fa-cogs"></i>
-                </div>
-                <h1 id="serviceHeading" class="highlight">Service Heading</h1>
-                <p id="serviceShortDesc" class="lead-text">Short description goes here.</p>
-            </div>
-        </div>
-    </section>
+    <!-- ══ SERVICE DETAIL MODERN PREMIUM STYLES ══ -->
+    <style>
+        /* Symmetrical Cockpit Elements */
+        .service-icon-large {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 60px !important;
+            height: 60px !important;
+            border-radius: 50% !important; /* Circular like the screenshot */
+            background: rgba(0, 229, 255, 0.1) !important;
+            border: 1px solid rgba(0, 229, 255, 0.3) !important;
+            color: var(--primary-cyan) !important;
+            font-size: 1.8rem !important;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.25) !important;
+            margin-bottom: 2rem !important;
+            animation: pulse-glow-cyan 3s infinite alternate !important;
+        }
+        
+        @keyframes pulse-glow-cyan {
+            0% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
+            100% { box-shadow: 0 0 30px rgba(0, 229, 255, 0.45); }
+        }
+
+        .service-hero-title {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: clamp(2.3rem, 5vw, 3.8rem) !important;
+            font-weight: 900 !important;
+            line-height: 1.2 !important;
+            margin-bottom: 1.5rem !important;
+            letter-spacing: -0.5px !important;
+            background: linear-gradient(135deg, #ffffff, var(--primary-cyan)) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+        }
+
+        /* Laptop Container Shadow & Glow */
+        .hero-visual-image-wrapper {
+            position: relative !important;
+            border-radius: 20px !important;
+            overflow: hidden !important;
+            border: 1px solid rgba(0, 229, 255, 0.15) !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 229, 255, 0.08) !important;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease !important;
+        }
+        .hero-visual-image-wrapper:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 229, 255, 0.18) !important;
+            border-color: rgba(0, 229, 255, 0.35) !important;
+        }
+
+        /* Special Offer Pill Strip */
+        .special-offer-card {
+            background: rgba(13, 20, 38, 0.35) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border: 1px solid rgba(239, 68, 68, 0.25) !important; /* Soft reddish glow outline */
+            border-radius: 14px !important;
+            padding: 1.2rem 1.8rem !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 15px !important;
+            margin-bottom: 3.5rem !important;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.04) !important;
+            max-width: 650px !important;
+        }
+        .offer-icon {
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 50% !important;
+            background: rgba(239, 68, 68, 0.12) !important;
+            border: 1px solid rgba(239, 68, 68, 0.3) !important;
+            color: #ef4444 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1.1rem !important;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.2) !important;
+            flex-shrink: 0 !important;
+        }
+        .offer-text {
+            color: #fff !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 1.05rem !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.2px !important;
+        }
+
+        /* Service Overview Title with Cyan accent */
+        .section-title-alt {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: 2.1rem !important;
+            font-weight: 800 !important;
+            color: #fff !important;
+            margin-bottom: 2rem !important;
+            padding-left: 15px !important;
+            border-left: 4px solid var(--primary-cyan) !important; /* Left vertical accent bar */
+            letter-spacing: -0.5px !important;
+        }
+
+        /* Content Grid Alignments */
+        .content-grid-detail {
+            display: grid !important;
+            grid-template-columns: 1.15fr 0.85fr !important;
+            gap: 4.5rem !important;
+            margin-top: 2rem !important;
+        }
+        @media (max-width: 992px) {
+            .content-grid-detail {
+                grid-template-columns: 1fr !important;
+                gap: 4rem !important;
+            }
+        }
+
+        /* Sidebar Glassmorphic Cards */
+        .sidebar-card {
+            background: rgba(3, 7, 18, 0.4) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border: 1px solid rgba(0, 229, 255, 0.08) !important;
+            border-radius: 20px !important;
+            padding: 2.5rem 2.2rem !important;
+            margin-bottom: 2.5rem !important;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.25) !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .sidebar-card:hover {
+            border-color: rgba(0, 229, 255, 0.2) !important;
+            transform: translateY(-3px) !important;
+            box-shadow: 0 25px 50px rgba(0, 229, 255, 0.06) !important;
+        }
+        .sidebar-card h3 {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: 1.4rem !important;
+            font-weight: 700 !important;
+            color: #fff !important;
+            margin-bottom: 1.8rem !important;
+            letter-spacing: -0.3px !important;
+        }
+
+        /* Pricing tiers lists */
+        .mini-price-row {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 1rem 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+        }
+        .mini-price-row:last-child {
+            border-bottom: none !important;
+            margin-bottom: 1.8rem !important;
+        }
+        .mini-price-row span {
+            color: rgba(255, 255, 255, 0.65) !important;
+            font-size: 0.96rem !important;
+        }
+        .mini-price-row strong {
+            color: var(--primary-cyan) !important;
+            font-size: 1.1rem !important;
+            font-family: 'Outfit', sans-serif !important;
+        }
+
+        /* Lists */
+        .check-list li {
+            position: relative !important;
+            padding-left: 28px !important;
+            color: rgba(255,255,255,0.72) !important;
+            font-size: 0.98rem !important;
+            line-height: 1.6 !important;
+            margin-bottom: 1.2rem !important;
+            list-style: none !important;
+        }
+        .check-list li i {
+            position: absolute !important;
+            left: 0 !important;
+            top: 4px !important;
+            color: var(--primary-teal) !important;
+            font-size: 0.95rem !important;
+        }
+        
+        .fancy-list li {
+            position: relative !important;
+            padding-left: 30px !important;
+            color: rgba(255,255,255,0.75) !important;
+            font-size: 1rem !important;
+            line-height: 1.7 !important;
+            margin-bottom: 1.4rem !important;
+            list-style: none !important;
+        }
+        .fancy-list li i {
+            position: absolute !important;
+            left: 0 !important;
+            top: 4px !important;
+            color: var(--primary-cyan) !important;
+            font-size: 1.05rem !important;
+        }
+    </style>
+     <section class="service-detail-hero hero" id="main-content" data-aos="fade-down" style="min-height: auto; padding: 7rem 0 4rem 0; overflow: hidden; background: transparent; position: relative;">
+         <div class="hero-bg">
+             <div class="hero-shapes">
+                 <div class="hero-shape hero-shape-1"></div>
+                 <div class="hero-shape hero-shape-2"></div>
+                 <div class="hero-shape hero-shape-3"></div>
+             </div>
+         </div>
+         <div class="container" style="position: relative; z-index: 10; width: 100%;">
+             <div class="service-hero-grid" style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 4rem; align-items: center;">
+                 <div class="service-hero-left" style="text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+                     <div class="service-icon-large" id="serviceIcon">
+                         <i class="fas fa-cogs"></i>
+                     </div>
+                     <h1 id="serviceHeading" class="service-hero-title">Service Heading</h1>
+                     <p id="serviceShortDesc" class="service-hero-subtitle" style="color: rgba(255,255,255,0.7); max-width: 600px; margin-bottom: 2.2rem; font-size: 1.15rem; line-height: 1.6;">Short description goes here.</p>
+                 </div>
+                 <div class="service-hero-right" style="display: flex; justify-content: center; position: relative;">
+                     <div class="hero-visual-image-wrapper">
+                         <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Service Illustration" class="hero-visual-image">
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
 
     <!-- Main Content -->
     <section class="service-content-section section-padding">
         <div class="container">
             <div class="content-grid-detail">
-                <!-- Left: Detailed Info -->
                 <div class="detail-main-text" data-aos="fade-right">
-                    <!-- Special Offer Banner -->
                     <div id="specialOfferBanner" class="special-offer-card" style="display: none;">
                         <div class="offer-icon"><i class="fas fa-bolt"></i></div>
-                        <div class="offer-text" id="specialOfferText">
-                            <!-- Injected here -->
-                        </div>
+                        <div class="offer-text" id="specialOfferText"></div>
                     </div>
 
                     <h2 class="section-title-alt">Service Overview</h2>
-                    <div id="serviceDetailedDesc" class="text-block">
-                        <!-- Content injected here -->
-                    </div>
+                    <div id="serviceDetailedDesc" class="text-block" style="color: rgba(255,255,255,0.75); line-height: 1.8;"></div>
 
-                    <h3 class="sub-title">What's Included</h3>
-                    <ul id="serviceInclusions" class="fancy-list">
-                        <!-- List items injected here -->
-                    </ul>
+                    <h3 class="sub-title" style="margin-top: 3rem; margin-bottom: 1.5rem; color: #fff;">What's Included</h3>
+                    <ul id="serviceInclusions" class="fancy-list"></ul>
                 </div>
 
-                <!-- Right: Why Us & Contact Card -->
                 <div class="detail-sidebar" data-aos="fade-left">
                     <div class="sidebar-card why-us-card">
                         <h3>Why Partner with CNL?</h3>
-                        <ul id="serviceWhyUs" class="check-list">
-                            <!-- Injected here -->
-                        </ul>
+                        <ul id="serviceWhyUs" class="check-list"></ul>
                     </div>
 
                     <div class="sidebar-card contact-detail-card">
-                        <h3>Ready to Start?</h3>
-                        <p>Get a customized quote for your business needs.</p>
-                        <div class="pricing-mini-list" id="sidebarPricing">
-                            <!-- Pricing tiers injected here -->
-                        </div>
+                        <h3>Pricing Tiers</h3>
+                        <div class="pricing-mini-list" id="sidebarPricing"></div>
                         <div class="contact-actions">
-                            <a href="tel:0777271735" class="btn btn-primary btn-block">
-                                <i class="fas fa-phone"></i> 0777 271 735
-                            </a>
-                            <a href="tel:0701505427" class="btn btn-outline btn-block" style="margin-top: 10px;">
-                                <i class="fas fa-phone"></i> 0701 505 427
-                            </a>
+                            <a href="contact.html" class="btn btn-primary btn-block">Get Custom Quote</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Customer Login Modal -->
+    <div id="loginModal" class="modal" style="display:none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index: 9999;">
+        <div class="modal-content login-modal auth-card" style="margin: 5% auto; max-width: 400px; padding: 2rem; background: #0a0e1a; border-radius: 20px; position: relative;">
+            <span class="close-modal dark-close" onclick="closeLoginModal()" style="position: absolute; right: 20px; top: 15px; cursor: pointer; color: #fff;">&times;</span>
+            <div class="login-container">
+                <div class="auth-logo" style="text-align: center; margin-bottom: 2rem;">
+                    <div class="auth-logo-text" style="font-weight: 700; color: #fff;">CNL Global Soft Tech</div>
+                </div>
+                <div class="auth-tabs" style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <div class="auth-tab active" id="tab-signin" onclick="toggleAuth('signin')" style="cursor: pointer; padding: 5px 10px; color: var(--primary-cyan);">Sign In</div>
+                    <div class="auth-tab" id="tab-signup" onclick="toggleAuth('signup')" style="cursor: pointer; padding: 5px 10px; color: #fff;">Create Account</div>
+                </div>
+                <form id="loginForm" class="tech-form light-form">
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <input type="email" id="loginEmail" placeholder="Email" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #151a2d; color: #fff;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <input type="password" id="loginPassword" placeholder="Password" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #151a2d; color: #fff;">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" style="width: 100%; padding: 10px;">Sign In</button>
+                </form>
+                <form id="signupForm" class="tech-form light-form" style="display: none;">
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <input type="text" id="signupName" placeholder="Full Name" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #151a2d; color: #fff;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <input type="email" id="signupEmail" placeholder="Email" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #151a2d; color: #fff;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <input type="password" id="signupPassword" placeholder="Password" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #151a2d; color: #fff;">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" style="width: 100%; padding: 10px;">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="footer-advanced">
@@ -120,7 +363,333 @@
 
     <!-- Dynamic Content Loader Script -->
     <script>
-        // Use global _supabase from auth.js
+        const fallbackDetails = [
+            {
+                id: "service-1",
+                title: "Custom Software Engineering",
+                heading: "Professional Software Engineering Services",
+                icon: "fa-laptop-code",
+                short_desc: "We engineer highly scalable bespoke software ecosystems, cloud automations, and custom engines built to streamline your business operations.",
+                detailed_desc: "Our custom software development services provide scalable solutions tailored to automate complex workflows and boost operational efficiency. We focus on modern technical frameworks, resilient database clustering, and high-performance execution. Partner with CNL to modernize your legacy pipelines and launch future-proof enterprise software architectures.",
+                inclusions: [
+                    "Bespoke backend architectures (Node.js/Go)",
+                    "High-performance REST & GraphQL APIs",
+                    "Automated unit, integration, and security testing",
+                    "Scalable cloud dashboard setups"
+                ],
+                why_us: [
+                    "Experienced team of senior software engineers",
+                    "Robust, secure, and production-ready architectures",
+                    "99.9% performance uptime scaling models",
+                    "Agile sprints with weekly delivery milestones"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Bespoke MVP Development", value: "Starts from $2,500" },
+                    { label: "Full Enterprise Ecosystem", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-2",
+                title: "Next-Gen Web Applications",
+                heading: "Professional Website Development Services",
+                icon: "fa-globe",
+                short_desc: "We create modern, responsive, and high-performance websites tailored for your business. Our websites are designed to improve your online presence and attract more customers.",
+                detailed_desc: "Our web application development services provide secure, fully responsive, and highly optimized digital web products built to scale. We combine glassmorphic modern UI visual elements, Outfit typography, and advanced React/Next.js architectures. Partner with CNL to launch ultra-fast web products that maximize user conversion.",
+                inclusions: [
+                    "Bespoke responsive web architectures",
+                    "Stunning modern glassmorphic layouts",
+                    "Full search engine optimization (SEO) configurations",
+                    "High-performance assets optimization"
+                ],
+                why_us: [
+                    "Fully responsive on mobile, tablet, and 4K displays",
+                    "Ultra-fast page loading speeds under 1.2s",
+                    "Integrated security protocols and firewalls",
+                    "Custom tailored dashboard integrations"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Bespoke Landing Page", value: "Starts from $1,500" },
+                    { label: "Advanced SaaS Platform", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-3",
+                title: "Mobile App Development",
+                heading: "Professional Mobile App Development Services",
+                icon: "fa-mobile-alt",
+                short_desc: "We design and build premium native and cross-platform mobile apps for iOS and Android, optimized for fluent interactions.",
+                detailed_desc: "Our mobile product engineering services leverage the power of Flutter and React Native to deliver responsive, high-performance applications. We map your ideas to fluid screens, integrating secure authentication databases, offline sync engines, and dynamic features.",
+                inclusions: [
+                    "High-fidelity responsive mobile design",
+                    "Secure databases and offline data synchronization",
+                    "Native hardware telemetry integrations",
+                    "App Store & Google Play publishing assistance"
+                ],
+                why_us: [
+                    "Engineered by expert mobile architects",
+                    "Stunning 60fps micro-animations and physics",
+                    "High security standards with biometric logins",
+                    "Flawless performance across all viewport devices"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Bespoke Mobile App MVP", value: "Starts from $2,000" },
+                    { label: "Full Complex Product Upgrade", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-4",
+                title: "Cloud Migration & DevOps",
+                heading: "Professional Cloud Architecture & DevOps Services",
+                icon: "fa-cloud",
+                short_desc: "We orchestrate seamless secure cloud migrations, server integrations, and high-availability container clustering.",
+                detailed_desc: "Our cloud engineering frameworks automate your scaling needs on AWS, Azure, and Google Cloud. We configure fully resilient CI/CD pipelines, Docker container clusters, and robust database backups ensuring your software retains 99.9% uptime metrics.",
+                inclusions: [
+                    "AWS / Azure secure server configurations",
+                    "Automated CI/CD build deployment pipelines",
+                    "Docker & Kubernetes container clustering",
+                    "Automatic backups and telemetry log setups"
+                ],
+                why_us: [
+                    "AWS and DevOps certified cloud specialists",
+                    "Zero downtime migration framework models",
+                    "High security threat firewalls and VPNs",
+                    "Telemetry monitoring with instant pager alerts"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Infrastructure Automation setup", value: "Starts from $1,800" },
+                    { label: "Ongoing DevOps Maintenance Support", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-5",
+                title: "Retail POS & ERP Solutions",
+                heading: "Professional Retail POS & ERP Solutions",
+                icon: "fa-cash-register",
+                short_desc: "We build advanced retail POS engines, inventory dashboards, and custom ERP software designed to maximize sales.",
+                detailed_desc: "Our business intelligence platforms help you optimize retail operations with real-time checkout engines, barcode scanners, multi-warehouse inventory sync, and live sales telemetry dashboards.",
+                inclusions: [
+                    "Real-time retail billing POS checkouts",
+                    "Bespoke multi-warehouse inventory trackers",
+                    "Advanced analytics and custom invoice templates",
+                    "Supplier database integrations"
+                ],
+                why_us: [
+                    "Production tested POS platforms for global businesses",
+                    "Blazing fast checkout workflows under 2 seconds",
+                    "Robust offline transactions synchronization",
+                    "Secure transaction records with automated reports"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Retail POS Standard Install", value: "Starts from $1,200" },
+                    { label: "Bespoke Multi-Store ERP Upgrade", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-6",
+                title: "UI/UX Product Design",
+                heading: "Professional Product UI/UX Design Services",
+                icon: "fa-palette",
+                short_desc: "We construct high-fidelity interactive wireframes, custom tech visual styles, and premium digital design prototypes.",
+                detailed_desc: "Our designers specialize in high-end glassmorphic HUD interfaces, Outfit typography scales, and beautiful animations designed to raise your brand authority. We build exhaustive design files on Figma with interactive workflows.",
+                inclusions: [
+                    "Stunning custom visual style systems",
+                    "High-fidelity Figma wireframes and workflows",
+                    "Interactive high-fidelity click prototypes",
+                    "Exhaustive design assets handbook deliverables"
+                ],
+                why_us: [
+                    "State-of-the-art cinematic visual layouts",
+                    "User-centric conversion focused designs",
+                    "High responsive scalability across all screens",
+                    "Comprehensive source design delivery files"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Full Product Design Scopes", value: "Starts from $800" },
+                    { label: "SaaS Dashboard visual redesigns", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-7",
+                title: "24/7 Support & Maintenance",
+                heading: "Professional 24/7 Technical Support & Maintenance",
+                icon: "fa-headset",
+                short_desc: "We provide round-the-clock server maintenance, framework optimizations, databases patches, and critical bug resolutions.",
+                detailed_desc: "Our dedicated support engineers secure your production uptime. We configure automated diagnostic monitoring systems, database performance patches, security patches, and instant framework version upgrades.",
+                inclusions: [
+                    "Continuous database query execution audits",
+                    "24/7 active emergency hotlines access",
+                    "Framework version upgrades and patching",
+                    "Telemetry active alerts monitoring setups"
+                ],
+                why_us: [
+                    "99.9% uptime SLA commitments",
+                    "Rapid bug resolution metrics under 15 minutes",
+                    "Experienced dedicated technical teams",
+                    "Robust preventive database patching systems"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Support Retainer Monthly", value: "Starts from $299/mo" },
+                    { label: "Bespoke Enterprise 24/7 SLAs", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-8",
+                title: "E-Commerce Ecosystems",
+                heading: "Professional E-Commerce Ecosystems",
+                icon: "fa-shopping-cart",
+                short_desc: "Bespoke online retail portals, payment gateway integrations, and multi-vendor inventory marketplaces.",
+                detailed_desc: "Our enterprise e-commerce solutions are designed to scale your online transactions to millions of users. We engineer high-speed checkouts, robust stock synchronizations, automated secure payment rails, and fully responsive custom storefronts designed to maximize conversion rates.",
+                inclusions: [
+                    "Bespoke headless storefront architectures (Next.js/Nuxt)",
+                    "Multi-gateway payment integrations (Stripe/PayPal)",
+                    "Real-time global inventory synchronization",
+                    "High-performance catalog filtering and fast search engines"
+                ],
+                why_us: [
+                    "Conversion rate optimization built into every screen",
+                    "Resilient cart architecture with zero inventory drops",
+                    "Sleek checkout experiences in under 1.5 seconds",
+                    "Automated secure invoices and order fulfillment"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Bespoke Shopify / Custom MVP", value: "Starts from $2,200" },
+                    { label: "Multi-vendor Enterprise Portal", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-9",
+                title: "Cybersecurity Audit",
+                heading: "Professional Cybersecurity Audit Services",
+                icon: "fa-shield-alt",
+                short_desc: "Comprehensive vulnerability assessments, penetration testing, data encryption setups, and GDPR/PCI alignments.",
+                detailed_desc: "Protect your brand and customer data with our elite security services. We perform exhaustive code audits, penetration testing, threat modeling, and regulatory compliance setups (GDPR, HIPAA, PCI-DSS) to ensure your networks and software applications are fully fortified.",
+                inclusions: [
+                    "Dynamic and static code vulnerability scans (DAST/SAST)",
+                    "Penetration testing and active firewall modeling",
+                    "GDPR, HIPAA, and PCI-DSS compliance audits",
+                    "Zero-Trust network architecture consultations"
+                ],
+                why_us: [
+                    "Certified ethical hackers and security experts",
+                    "Exhaustive security reports with clear fixes",
+                    "Continuous monitoring setups with instant alerts",
+                    "Advanced cryptographic key storage protocols"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Vulnerability Scan & Report", value: "Starts from $1,500" },
+                    { label: "Full Pen-Testing & Hardening", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-10",
+                title: "Bespoke API Integrations",
+                heading: "Professional Bespoke API Integrations",
+                icon: "fa-link",
+                short_desc: "Seamless REST/GraphQL API connections syncing third-party tools, ERP platforms, and customer databases.",
+                detailed_desc: "Connect your disparate business systems into a unified, automated digital workspace. We build highly efficient custom microservice integrations, RESTful APIs, and GraphQL layers that sync data seamlessly between CRM platforms, ERP systems, and internal services.",
+                inclusions: [
+                    "RESTful and GraphQL custom API architectures",
+                    "CRM & ERP automated system syncing (Salesforce, SAP)",
+                    "Secure OAuth2 authentication database setups",
+                    "Automated data migration pipelines"
+                ],
+                why_us: [
+                    "Robust error-handling with automatic retries",
+                    "Zero-latency Webhook and pub/sub queue setups",
+                    "Comprehensive API documentation and version control",
+                    "High security standards with encrypted data-in-transit"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Custom API Integration", value: "Starts from $600" },
+                    { label: "Enterprise Hub Pipeline Setup", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-11",
+                title: "Database Architecture",
+                heading: "Professional Database Architecture Services",
+                icon: "fa-database",
+                short_desc: "Ultra-fast relational and non-relational database design, query optimization, and secure clustering structures.",
+                detailed_desc: "Scale your data assets with our high-performance database engineering. We specialize in custom relational (PostgreSQL, MySQL) and non-relational (MongoDB, Redis) setups, query runtime optimizations, sharding patterns, and highly available multi-region replicas.",
+                inclusions: [
+                    "High-availability PostgreSQL/MongoDB clusters",
+                    "Query optimization and indexing architecture",
+                    "Automated continuous database backup setups",
+                    "Data warehousing and scalable sharding designs"
+                ],
+                why_us: [
+                    "Database performance scaling under heavy loads",
+                    "Strict ACID compliance and transactional safety",
+                    "Zero data-loss failover cluster configurations",
+                    "Expert database architects with decades of experience"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "DB Design & Query Optimization", value: "Starts from $1,000" },
+                    { label: "Multi-Region Cluster setup", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-12",
+                title: "Blockchain & Web3 Engineering",
+                heading: "Professional Blockchain & Web3 Engineering",
+                icon: "fa-cube",
+                short_desc: "Decentralized app development, smart contracts development on EVM, and custom tokenomics consulting.",
+                detailed_desc: "Pioneer the decentralized web with our custom blockchain development services. We engineer secure smart contracts, decentralized apps (dApps), token systems, and Web3 wallet integrations. All smart contracts undergo strict testing to ensure zero vulnerability exploits.",
+                inclusions: [
+                    "Secure EVM Smart Contract development (Solidity)",
+                    "Decentralized web applications (dApps)",
+                    "Tokenomics consulting and smart contract gas optimization",
+                    "Web3 Wallet integrations (Metamask, WalletConnect)"
+                ],
+                why_us: [
+                    "Tested smart contracts with zero vulnerability hacks",
+                    "Expertise in Ethereum, L2 networks, and Solana",
+                    "Optimized gas consumption architectures",
+                    "Comprehensive smart contract security audit reports"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "dApp Front-End & Wallet Integration", value: "Starts from $4,000" },
+                    { label: "Custom Protocol / Tokenomics Suite", value: "Custom Quote" }
+                ]
+            },
+            {
+                id: "service-13",
+                title: "SEO & Growth Strategy",
+                heading: "Professional SEO & Growth Strategy Services",
+                icon: "fa-chart-line",
+                short_desc: "High-impact search engine optimization campaigns, programmatic SEO, and data-driven marketing funnels.",
+                detailed_desc: "Dominate search engine rankings and scale organic customer traffic. We perform comprehensive keyword research, site-wide technical SEO speed audits, programmatic search landing page deployments, and custom growth funnels designed to acquire qualified business leads.",
+                inclusions: [
+                    "Technical SEO page-speed audits and keyword mapping",
+                    "Programmatic SEO architecture setups",
+                    "High-converting landing page optimization",
+                    "Continuous performance tracking & telemetry reports"
+                ],
+                why_us: [
+                    "Proven track record of ranking high-value keywords",
+                    "White-hat SEO techniques built for sustainable rankings",
+                    "Comprehensive conversion analytics dashboards",
+                    "Data-driven content strategies that convert readers"
+                ],
+                special_offer: "First Month FREE for Maintenance",
+                pricing: [
+                    { label: "Monthly Growth SEO Retainer", value: "Starts from $499/mo" },
+                    { label: "Enterprise Programmatic SEO setup", value: "Custom Quote" }
+                ]
+            }
+        ];
 
         async function loadServiceDetails() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -131,57 +700,98 @@
                 return;
             }
 
+            // Step 1: Render corresponding local fallback instantly!
+            const fallback = fallbackDetails.find(s => s.id === id) || fallbackDetails[0];
+            renderDetails(fallback);
+
+            // Step 2: Dynamically sync database updates in background!
             try {
-                // Fetch single service by ID from Supabase
                 const { data, error } = await _supabase
                     .from('services')
                     .select('*')
                     .eq('id', id)
                     .single();
 
-                if (error || !data) {
-                    console.error('Service not found:', error);
-                    window.location.href = 'services.html';
-                    return;
+                if (error) throw error;
+
+                if (data) {
+                    const priceSummary = data.pricing && data.pricing[0] 
+                        ? data.pricing[0].value + (data.pricing.length > 1 ? '+' : '')
+                        : 'Contact Us';
+                    
+                    const synced = {
+                        id: data.id,
+                        title: data.title,
+                        heading: data.heading || data.title,
+                        icon: data.icon || "fa-cogs",
+                        short_desc: data.short_desc,
+                        detailed_desc: data.detailed_desc,
+                        inclusions: data.inclusions || [],
+                        why_us: data.why_us || [],
+                        special_offer: data.special_offer,
+                        pricing: data.pricing || [{ label: "MVP Development", value: priceSummary }]
+                    };
+                    renderDetails(synced);
                 }
+            } catch (error) {
+                console.log('Supabase sync skipped/failed, keeping fallback detail active:', error);
+            }
+        }
 
-                // Update basic info
-                document.title = `${data.title} | CNL Global Soft Tech`;
-                document.getElementById('serviceHeading').innerText = data.heading || data.title;
-                document.getElementById('serviceShortDesc').innerText = data.short_desc;
-                document.getElementById('serviceDetailedDesc').innerHTML = `<p>${data.detailed_desc.replace(/\n/g, '</p><p>')}</p>`;
-                document.getElementById('serviceIcon').innerHTML = `<i class="fas ${data.icon}"></i>`;
+        function renderDetails(data) {
+            document.title = `${data.title} | CNL Global Soft Tech`;
+            
+            const headingEl = document.getElementById('serviceHeading');
+            if (headingEl) headingEl.innerText = data.heading || data.title;
+            
+            const shortDescEl = document.getElementById('serviceShortDesc');
+            if (shortDescEl) shortDescEl.innerText = data.short_desc;
+            
+            const detailedDescEl = document.getElementById('serviceDetailedDesc');
+            if (detailedDescEl && data.detailed_desc) {
+                detailedDescEl.innerHTML = `<p>${data.detailed_desc.replace(/\n/g, '</p><p>')}</p>`;
+            }
+            
+            const iconEl = document.getElementById('serviceIcon');
+            if (iconEl) iconEl.innerHTML = `<i class="fas ${data.icon}"></i>`;
 
-                // Update inclusions
-                const inclusionsList = document.getElementById('serviceInclusions');
+            // Inclusions List
+            const inclusionsList = document.getElementById('serviceInclusions');
+            if (inclusionsList) {
                 inclusionsList.innerHTML = '';
                 (data.inclusions || []).forEach(item => {
                     const li = document.createElement('li');
                     li.innerHTML = `<i class="fas fa-check-circle"></i> ${item}`;
                     inclusionsList.appendChild(li);
                 });
+            }
 
-                // Update Why Us
-                const whyUsList = document.getElementById('serviceWhyUs');
+            // Why Us List
+            const whyUsList = document.getElementById('serviceWhyUs');
+            if (whyUsList) {
                 whyUsList.innerHTML = '';
                 (data.why_us || []).forEach(item => {
                     const li = document.createElement('li');
-                    li.innerHTML = `<i class="fas fa-arrow-right"></i> ${item}`;
+                    li.innerHTML = `<i class="fas fa-check"></i> ${item}`;
                     whyUsList.appendChild(li);
                 });
+            }
 
-                // Update Special Offer Banner
-                const offerBanner = document.getElementById('specialOfferBanner');
-                const offerText = document.getElementById('specialOfferText');
+            // Special Offer Banner
+            const offerBanner = document.getElementById('specialOfferBanner');
+            const offerText = document.getElementById('specialOfferText');
+            if (offerBanner && offerText) {
                 if (data.special_offer) {
                     offerBanner.style.display = 'flex';
                     offerText.innerText = data.special_offer;
                 } else {
                     offerBanner.style.display = 'none';
                 }
+            }
 
-                // Update Pricing in Sidebar
-                const pricingDiv = document.getElementById('sidebarPricing');
+            // Pricing Sidebar
+            const pricingDiv = document.getElementById('sidebarPricing');
+            if (pricingDiv) {
                 pricingDiv.innerHTML = '';
                 (data.pricing || []).forEach(p => {
                     const pItem = document.createElement('div');
@@ -189,20 +799,92 @@
                     pItem.innerHTML = `<span>${p.label}</span> <strong>${p.value}</strong>`;
                     pricingDiv.appendChild(pItem);
                 });
-
-            } catch (error) {
-                console.error('Error loading service details:', error);
             }
         }
 
         document.addEventListener('DOMContentLoaded', loadServiceDetails);
 
+        function openLoginModal(e) {
+            e.preventDefault();
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function toggleAuth(type) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabSignin = document.getElementById('tab-signin');
+            const tabSignup = document.getElementById('tab-signup');
+            
+            if (type === 'signup') {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                tabSignin.classList.remove('active');
+                tabSignup.classList.add('active');
+            } else {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                tabSignin.classList.add('active');
+                tabSignup.classList.remove('active');
+            }
+        }
+
+        window.addEventListener('click', function (event) {
+            const loginModal = document.getElementById('loginModal');
+            if (event.target === loginModal) loginModal.style.display = 'none';
+        });
+
         // Mobile Menu
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
-        if (mobileMenuBtn) {
-            mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+        if (mobileMenuBtn && navLinks) {
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                this.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+            });
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
         }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Navbar background transition
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(3, 7, 18, 0.95)';
+                    navbar.style.padding = '0.75rem 0';
+                    navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+                } else {
+                    navbar.style.background = 'rgba(3, 7, 18, 0.7)';
+                    navbar.style.padding = '1rem 0';
+                    navbar.style.boxShadow = 'none';
+                }
+            }
+        });
     </script>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
