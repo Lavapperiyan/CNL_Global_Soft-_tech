@@ -466,3 +466,29 @@ document.addEventListener('DOMContentLoaded', () => {
         setupProgressBar();
     }
 })();
+
+// ── Mobile Menu Toggle ────────
+(function initMobileMenu() {
+    document.addEventListener('DOMContentLoaded', () => {
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (mobileBtn && navLinks) {
+            mobileBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileBtn.classList.toggle('active');
+                
+                const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+                mobileBtn.setAttribute('aria-expanded', !isExpanded);
+            });
+            
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileBtn.classList.remove('active');
+                    mobileBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+    });
+})();
