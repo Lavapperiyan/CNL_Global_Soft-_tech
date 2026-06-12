@@ -448,6 +448,11 @@ body {
    5. RESPONSIVE DESIGN ENHANCEMENTS
    ──────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
+    .hero-main-row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
     .hero-right-col {
         position: relative;
         top: auto;
