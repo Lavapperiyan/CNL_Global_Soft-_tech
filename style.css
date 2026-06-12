@@ -1235,6 +1235,7 @@ p { color: var(--text-muted); font-size: 1.02rem; line-height: 1.75; } /* Superi
 
 @media (max-width: 768px) {
     .menu-toggle { display: flex; }
+    .logo span { display: none; }
     .nav-links { 
         display: none; 
         position: fixed;
@@ -1242,13 +1243,15 @@ p { color: var(--text-muted); font-size: 1.02rem; line-height: 1.75; } /* Superi
         right: 0;
         width: 280px;
         height: 100vh;
-        background: var(--bg-surface);
+        background: rgba(3, 7, 18, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
         padding: 80px 2rem;
         gap: 1.5rem;
         box-shadow: -10px 0 30px rgba(0,0,0,0.3);
         border-left: 1px solid var(--border-light);
-        z-index: 1000;
+        z-index: 10000;
     }
     .nav-links.active { display: flex; }
     .hero-stats { flex-direction: column; gap: 2rem; }
